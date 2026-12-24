@@ -1,0 +1,61 @@
+{
+  "name": "Radwerk Musterstadt",
+  "branche": "Fahrradwerkstatt",
+  "schemaTyp": "BicycleStore",
+  "farbe": "#0f766e",
+  "adresseImNetz": "https://intelligentresponder-max.github.io/webseiten-vorlage/demo-fahrrad/",
+  "ausgabe": "../demo-fahrrad",
+  "demo": "@/../index.html",
+  "hoster": "GitHub Pages (GitHub, Inc., USA)",
+  "vorschaubild": "fahrrad-vorschau.png",
+  "geschlossenAm": ["01-01", "05-01", "10-03", "12-24", "12-25", "12-26", "12-31"],
+  "start": {
+    "titel": "Morgens gebracht, abends wieder auf dem Rad",
+    "text": "Wir warten und reparieren Fahrräder und E-Bikes an zwei Standorten in Musterstadt. Den Preis nennen wir, bevor wir anfangen.",
+    "seitentitel": "Radwerk Musterstadt – Fahrradwerkstatt",
+    "suchtext": "Fahrradwerkstatt in Musterstadt: Inspektion ab 49 €, Reparatur für Fahrräder und E-Bikes an zwei Standorten.",
+    "bild": "fahrrad.svg",
+    "bildtext": "Illustration: gelbes Fahrrad in einem Montageständer, daneben Werkzeug an der Wand",
+    "punkte": ["Festpreis vor der Reparatur", "Alle Marken, auch E-Bikes", "Zwei Standorte"]
+  },
+  "standorte": [
+    { "name": "Nordtor", "strasse": "Beispielweg 12", "plz": "00000", "ort": "Musterstadt", "telefon": "069 90009123", "zeiten": { "Mo-Fr": "08:00-18:00", "Sa": "09:00-14:00", "So": "geschlossen" }, "text": "Unsere Hauptwerkstatt mit Teilelager. Hier arbeiten wir auch an Lastenrädern." },
+    { "name": "Südhafen", "strasse": "Musterkai 3", "plz": "00000", "ort": "Musterstadt", "telefon": "069 90009456", "zeiten": { "Mo-Fr": "10:00-19:00", "Sa": "10:00-16:00", "So": "geschlossen" }, "text": "Kleine Werkstatt am Wasser, ideal für schnelle Reparaturen." }
+  ],
+  "ablauf": [
+    { "titel": "Bringen", "text": "Sie kommen ohne Termin vorbei. Wir sehen uns das Rad gemeinsam mit Ihnen an." },
+    { "titel": "Preis hören", "text": "Sie erfahren sofort, was zu tun ist und was es kostet. Dann entscheiden Sie." },
+    { "titel": "Abholen", "text": "Wir rufen an, sobald das Rad fertig ist. Vor der Übergabe fahren wir es Probe." }
+  ],
+  "pakete": [
+    { "name": "Kleine Inspektion", "preis": "49 €", "text": "Für Räder, die regelmäßig gepflegt werden.", "leistungen": ["Bremsen einstellen", "Schaltung einstellen", "Reifendruck und Beleuchtung"] },
+    { "name": "Große Inspektion", "preis": "89 €", "text": "Einmal im Jahr für Alltagsräder.", "tipp": "Für die meisten Räder", "leistungen": ["Bremsen einstellen", "Schaltung einstellen", "Reifendruck und Beleuchtung", "Laufräder zentrieren", "Kette reinigen und fetten"] },
+    { "name": "E-Bike-Inspektion", "preis": "119 €", "text": "Große Inspektion plus Antrieb.", "leistungen": ["Bremsen einstellen", "Schaltung einstellen", "Reifendruck und Beleuchtung", "Laufräder zentrieren", "Kette reinigen und fetten", "Akku und Motor auslesen"] }
+  ],
+  "preisHinweis": "Alle Preise sind Arbeitspreise. Ersatzteile kommen dazu, wir nennen sie vorher.",
+  "vorteile": [
+    { "icon": "preis", "titel": "Erst der Preis", "text": "Ohne Ihr Ja beginnen wir nicht. Wird es unterwegs teurer, rufen wir an." },
+    { "icon": "akku", "titel": "E-Bikes gehören dazu", "text": "Wir lesen Akku und Motor aus und erklären das Ergebnis verständlich." },
+    { "icon": "blatt", "titel": "Reparieren vor Ersetzen", "text": "Was noch gut ist, bleibt am Rad. Das spart Geld und Material." }
+  ],
+  "hinweiseTitel": "Bevor Sie Ihr Rad bringen",
+  "hinweise": ["Schloss, Taschen und Tacho abnehmen", "Bei E-Bikes: Schlüssel und Ladegerät mitbringen", "Kaufbeleg mitbringen, falls noch Garantie besteht", "Kurz notieren, wann das Problem auftritt"],
+  "fragen": [
+    { "frage": "Brauche ich einen Termin?", "antwort": "Nein. Für Inspektionen im Frühjahr empfehlen wir trotzdem einen kurzen Anruf.", "stichworte": ["termin", "anmeld", "reservier"] },
+    { "frage": "Reparieren Sie auch Räder, die ich woanders gekauft habe?", "antwort": "Ja, alle Marken. Garantiefälle klärt meist der Händler, bei dem Sie gekauft haben.", "stichworte": ["marke", "woanders", "gekauft", "garantie", "internet"] },
+    { "frage": "Wie kann ich bezahlen?", "antwort": "Bar oder mit Karte, an beiden Standorten.", "stichworte": ["zahl", "bezahl", "bar", "karte"] },
+    { "frage": "Wie lange dauert eine Inspektion?", "antwort": "Rad vormittags bringen, am selben Tag abholen: Das klappt, wenn keine Teile bestellt werden müssen.", "stichworte": ["dauer", "lange", "fertig", "warten"] },
+    { "frage": "Arbeiten Sie auch an Lastenrädern?", "antwort": "Ja, am Standort Nordtor. Bitte rufen Sie vorher an, damit der große Platz frei ist.", "stichworte": ["lasten", "cargo", "anhänger"] }
+  ],
+  "ratgeber": [
+    { "titel": "Fahrrad winterfest machen", "kurz": "Vier Handgriffe, mit denen Ihr Rad gut durch Salz und Nässe kommt.", "abschnitte": [
+      { "icon": "werkzeug", "titel": "Kette sauber halten", "absaetze": ["Streusalz greift die Kette an. Wischen Sie sie nach nassen Fahrten trocken und geben Sie danach etwas Kettenöl darauf. Überschüssiges Öl wieder abwischen, sonst klebt der Schmutz fest."] },
+      { "icon": "akku", "titel": "Akku warm lagern", "absaetze": ["Kälte kostet Reichweite. Nehmen Sie den Akku mit in die Wohnung und setzen Sie ihn erst kurz vor der Fahrt ein. Einen kalten Akku vor dem Laden erst auf Zimmertemperatur kommen lassen."] },
+      { "icon": "achtung", "titel": "Bremsen und Licht prüfen", "absaetze": ["Bei Nässe wird der Bremsweg länger. Sind die Beläge dünn, tauschen Sie sie vor dem Winter. Prüfen Sie auch, ob Vorder- und Rücklicht sauber sind und fest sitzen."] }
+    ] }
+  ],
+  "jobs": [
+    { "titel": "Zweiradmechatroniker (m/w/d)", "text": "Für unseren Standort Südhafen, in Voll- oder Teilzeit.", "aufgaben": ["Inspektionen und Reparaturen", "Kundinnen und Kunden beraten", "E-Bike-Diagnose"], "profil": ["Ausbildung oder viel praktische Erfahrung", "Freundlicher Umgang", "Sorgfältige Arbeitsweise"] }
+  ],
+  "anbieter": { "name": "Radwerk Beispiel GmbH", "vertreten": "Max Mustermann", "strasse": "Beispielweg 12", "plz": "00000", "ort": "Musterstadt", "telefon": "069 90009123", "email": "info@radwerk.example", "register": "Amtsgericht Musterstadt, HRB 00000 (erfunden)", "schlichtung": "Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil." }
+}

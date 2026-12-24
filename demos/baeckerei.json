@@ -1,0 +1,48 @@
+{
+  "name": "Backstube Morgenrot",
+  "branche": "Bäckerei in Musterdorf",
+  "schemaTyp": "Bakery",
+  "farbe": "#b4431f",
+  "adresseImNetz": "https://intelligentresponder-max.github.io/webseiten-vorlage/demo-baeckerei/",
+  "ausgabe": "../demo-baeckerei",
+  "demo": "@/../index.html",
+  "hoster": "GitHub Pages (GitHub, Inc., USA)",
+  "vorschaubild": "baeckerei-vorschau.png",
+  "geschlossenAm": ["01-01", "05-01", "10-03", "12-25", "12-26"],
+  "start": {
+    "titel": "Brot, das über Nacht Zeit hatte",
+    "text": "Unser Teig ruht bis zum Morgen. Ab sechs Uhr liegt er als Brot im Regal, oder als Frühstücksbox für Sie bereit.",
+    "seitentitel": "Backstube Morgenrot – Bäckerei in Musterdorf",
+    "suchtext": "Bäckerei in Musterdorf: Brot mit langer Teigruhe und Frühstücksboxen ab 8,90 € zum Vorbestellen und Abholen.",
+    "bild": "baeckerei.svg",
+    "bildtext": "Illustration: ein runder Brotlaib geht wie die Sonne hinter Kornfeldern auf",
+    "punkte": ["Backen direkt im Dorf", "Boxen zum Vorbestellen", "Geöffnet ab 6 Uhr"]
+  },
+  "standorte": [
+    { "name": "Musterdorf", "strasse": "Mühlengasse 1", "plz": "00000", "ort": "Musterdorf", "telefon": "069 90009789", "zeiten": { "Mo": "geschlossen", "Di-Fr": "06:00-18:00", "Sa": "06:00-13:00", "So": "08:00-11:00" }, "text": "Direkt am Dorfplatz, Eingang durch den Hof." }
+  ],
+  "ablaufTitel": "Frühstücksbox bestellen",
+  "ablauf": [
+    { "titel": "Anrufen", "text": "Bis 16 Uhr am Vortag. Sagen Sie uns die Box und die Uhrzeit." },
+    { "titel": "Wir backen", "text": "Ihre Box packen wir erst am Morgen, damit alles frisch ist." },
+    { "titel": "Abholen", "text": "Sie gehen an der Schlange vorbei. Ihre Box steht mit Namen bereit." }
+  ],
+  "pakete": [
+    { "name": "Für mich", "preis": "8,90 €", "leistungen": ["3 Brötchen", "1 süßes Teilchen"] },
+    { "name": "Für zwei", "preis": "15,90 €", "tipp": "Am Wochenende beliebt", "leistungen": ["6 Brötchen", "2 süße Teilchen", "1 kleines Glas Marmelade"] },
+    { "name": "Für die Familie", "preis": "24,90 €", "leistungen": ["10 Brötchen", "4 süße Teilchen", "1 kleines Glas Marmelade", "1 halbes Brot nach Wahl"] }
+  ],
+  "vergleich": false,
+  "preisHinweis": "Preise zum Abholen, inklusive Mehrwertsteuer.",
+  "vorteile": [
+    { "icon": "uhr", "titel": "Teig mit Geduld", "text": "Lange Ruhe gibt dem Brot Geschmack und hält es länger frisch." },
+    { "icon": "korn", "titel": "Mehl aus der Nähe", "text": "Unser Mehl kommt aus der Mühle im Nachbarort." },
+    { "icon": "tuete", "titel": "Weniger wegwerfen", "text": "Brot vom Vortag gibt es zum halben Preis." }
+  ],
+  "fragen": [
+    { "frage": "Bis wann kann ich bestellen?", "antwort": "Bis 16 Uhr am Vortag. Für Sonntag bitte schon am Samstag bis 12 Uhr.", "stichworte": ["bestell", "vorbestell", "vortag"] },
+    { "frage": "Woher weiß ich, welche Allergene enthalten sind?", "antwort": "Eine Liste mit allen Zutaten und Allergenen liegt an der Theke. Am Telefon lesen wir sie Ihnen gern vor.", "stichworte": ["allerg", "gluten", "nuss", "zutat", "laktose"] },
+    { "frage": "Kann ich mit Karte zahlen?", "antwort": "Ja, ab einem Euro.", "stichworte": ["zahl", "bezahl", "bar", "karte"] }
+  ],
+  "anbieter": { "name": "Backstube Morgenrot, Erika Mustermann", "strasse": "Mühlengasse 1", "plz": "00000", "ort": "Musterdorf", "telefon": "069 90009789", "email": "hallo@morgenrot.example", "schlichtung": "Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil." }
+}

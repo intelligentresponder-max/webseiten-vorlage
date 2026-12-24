@@ -1,0 +1,54 @@
+{
+  "name": "[hier eintragen: Name des Betriebs]",
+  "branche": "[hier eintragen: zum Beispiel Malerbetrieb]",
+  "schemaTyp": "LocalBusiness",
+  "farbe": "#1d4e89",
+  "adresseImNetz": "https://www.beispiel.de/",
+  "ausgabe": "website",
+  "hoster": "[hier eintragen: Name und Sitz des Webhosters]",
+  "geschlossenAm": ["01-01", "05-01", "10-03", "12-25", "12-26"],
+  "start": {
+    "titel": "[hier eintragen: Was haben Ihre Kunden davon?]",
+    "text": "[hier eintragen: zwei Sätze, was Sie machen und wo]",
+    "bild": "start.svg",
+    "bildtext": "[hier eintragen: Was ist auf dem Bild zu sehen?]",
+    "punkte": ["[hier eintragen]", "[hier eintragen]"]
+  },
+  "standorte": [
+    {
+      "name": "[hier eintragen: Ort oder Stadtteil]",
+      "strasse": "[hier eintragen]",
+      "plz": "[hier eintragen]",
+      "ort": "[hier eintragen]",
+      "telefon": "[hier eintragen]",
+      "zeiten": { "Mo-Fr": "09:00-18:00", "Sa": "geschlossen", "So": "geschlossen" }
+    }
+  ],
+  "ablauf": [
+    { "titel": "[hier eintragen: Schritt 1]", "text": "[hier eintragen]" },
+    { "titel": "[hier eintragen: Schritt 2]", "text": "[hier eintragen]" },
+    { "titel": "[hier eintragen: Schritt 3]", "text": "[hier eintragen]" }
+  ],
+  "pakete": [
+    { "name": "[hier eintragen: Leistung]", "preis": "[hier eintragen: Preis]", "leistungen": ["[hier eintragen]"] }
+  ],
+  "vorteile": [],
+  "hinweise": [],
+  "fragen": [
+    { "frage": "[hier eintragen: Frage]", "antwort": "[hier eintragen: Antwort]", "stichworte": [] }
+  ],
+  "ratgeber": [],
+  "jobs": [],
+  "anbieter": {
+    "name": "[hier eintragen: rechtlicher Name mit Rechtsform]",
+    "strasse": "[hier eintragen]",
+    "plz": "[hier eintragen]",
+    "ort": "[hier eintragen]",
+    "telefon": "[hier eintragen]",
+    "email": "[hier eintragen]",
+    "vertreten": "",
+    "register": "",
+    "steuer": "",
+    "schlichtung": ""
+  }
+}

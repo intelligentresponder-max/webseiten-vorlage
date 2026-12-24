@@ -1,0 +1,128 @@
+/* Aussehen von Landingpage und Handbuch (nicht der gebauten Kunden-Websites) */
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(schriften/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(schriften/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(schriften/source-sans-3-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(schriften/oswald-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Oswald;font-weight:700;font-display:swap;src:url(schriften/oswald-latin-700-normal.woff2) format("woff2")}
+:root{--navy:#0f2742;--blau:#1f6fc4;--blau-hell:#e9f1fa;--himmel:#8fc1f5;--text:#1b2430;--leise:#50606f;--linie:#d3dde8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:1rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:1.0625rem/1.6 "Source Sans 3",system-ui,sans-serif}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h1,h2{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700}
+h1{font-size:clamp(2.2rem,5.2vw,3.7rem);text-transform:uppercase}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem);color:var(--navy);font-weight:600}
+h3{font-size:1.2rem;color:var(--navy)}
+p{margin:.75rem 0 0;max-width:66ch}
+a{color:#17599f}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--himmel);outline-offset:2px}
+.i{width:1.6rem;height:1.6rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h2 .i,h3 .i{color:var(--blau);vertical-align:-.18em;margin-right:.5rem}
+h3 .i{width:1.4rem;height:1.4rem}
+.sprung{position:absolute;left:-999px;background:#fff;padding:.75rem 1rem;z-index:99}.sprung:focus{left:0}
+.breite{max-width:72rem;margin-inline:auto;padding-inline:1.25rem}
+.abschnitt{padding-block:clamp(2.75rem,6vw,5rem)}
+.hell{background:var(--blau-hell)}
+.oben{background:var(--navy);color:#fff}
+.oben .breite{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;align-items:center;padding-block:.9rem}
+.oben a{color:#fff;text-decoration:none;padding:.5rem 0}.oben a:hover{text-decoration:underline}
+.oben strong{margin-right:auto;font-size:1.15rem}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.95rem;padding:.5rem 1.35rem;border-radius:.4rem;border:2px solid transparent;font-weight:700;text-decoration:none}
+.knopf--voll{background:var(--blau);color:#fff}.knopf--voll:hover{background:#195ca3}
+.knopf--weiss{background:#fff;color:var(--navy)}
+.knopf--rand{border-color:currentColor}
+.reihe{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.held .knopf--rand{color:#fff}
+.vorrat{position:absolute}
+.mini-held b{text-wrap:balance}
+.breite--buch{max-width:56rem}
+#online h3{margin-top:1.6rem}
+.fuss{background:var(--navy);color:#c9d9ea}
+.fuss .breite{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;padding-block:2rem}
+.fuss a{color:#fff;margin-right:1.2rem}.fuss p{margin:0}
+.text{max-width:46rem}.text h2{margin-top:2.2rem;font-size:1.5rem}.text h1{color:var(--navy);font-size:2.4rem}
+
+/* Startbereich mit Ausprobieren */
+.held{background:var(--navy);color:#fff;padding-block:clamp(2rem,5vw,4rem) clamp(2.5rem,6vw,4.5rem)}
+.held p{font-size:1.2rem;color:#d5e3f2}
+.probe{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:1.5rem;margin-top:2.5rem;align-items:stretch}
+.datei{background:#081829;border:1px solid #2b4869;border-radius:.6rem;padding:1.2rem}
+.datei h2{font:700 1.05rem "Source Sans 3",sans-serif;color:#fff}
+.datei label,.datei legend{display:block;font-weight:600;margin:1.1rem 0 .35rem;padding:0;color:#d5e3f2}
+.datei fieldset{border:0;padding:0;margin:0}
+.datei input[type=text]{width:100%;min-height:2.8rem;padding:.4rem .7rem;border:1px solid #6d8cad;border-radius:.35rem;background:#fff;color:var(--text);font:inherit}
+.datei legend{padding-top:1.1rem}
+.farben{display:flex;flex-wrap:wrap;gap:.5rem}
+.farben label{margin:0;cursor:pointer}
+.farben input{position:absolute;opacity:0}
+.farben span{display:block;width:2.4rem;height:2.75rem;border-radius:.4rem;border:2px solid #fff3}
+.farben input:checked+span{outline:3px solid #fff;outline-offset:2px}
+.farben input:focus-visible+span{outline:3px solid var(--himmel);outline-offset:4px}
+.fenster{border-radius:.6rem;overflow:hidden;background:#fff;color:var(--text);display:flex;flex-direction:column;--m:#0f766e;--d:#0a3a38;--z:#e8f3f2}
+.fenster-leiste{background:#dbe3ec;color:#3a4a5b;padding:.45rem 1rem;font-size:.95rem;overflow-wrap:anywhere}
+.mini-kopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.2rem}
+.mini-kopf strong{font-size:1.1rem;overflow-wrap:anywhere}
+.mini-knopf{background:var(--m);color:#fff;border-radius:.4rem;padding:.4rem .9rem;font-weight:700;white-space:nowrap}
+.mini-held{background:var(--d);color:#fff;padding:1.8rem 1.2rem;flex:1}
+.mini-held b{display:block;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.15;max-width:20ch;overflow-wrap:anywhere}
+.held .mini-held p{color:#fff;font-size:1.05rem}
+.mini-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;padding:1.2rem;background:var(--z)}
+.mini-karten div{background:#fff;border-top:4px solid var(--m);padding:.7rem .8rem;border-radius:.25rem;line-height:1.3}
+.mini-karten b{display:block;color:var(--m);font-size:1.25rem}
+
+/* Demos, Inhalt, Eignung */
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin-top:2rem}
+.demos a{display:block;text-decoration:none;color:inherit}
+.demos img{border:1px solid var(--linie);border-radius:.5rem}
+.demos h3{margin-top:1rem;text-decoration:underline}
+.liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 2.5rem;margin-top:2rem}
+.liste p{margin-top:.4rem}
+.wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;margin-top:2rem}
+.wahl ul{padding-left:1.2rem;margin:.8rem 0 0}.wahl li{margin-bottom:.5rem}
+@media(max-width:30rem){.oben strong{flex-basis:100%}}
+@media(max-width:52rem){.probe,.demos,.wahl{grid-template-columns:minmax(0,1fr)}.liste{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}}
+
+/* Handbuch */
+.buchkopf{background:var(--navy);color:#fff;padding-block:clamp(2rem,5vw,3.5rem)}
+.buchkopf .kategorie{color:var(--himmel);font-weight:700;margin:0}
+.buchkopf p{font-size:1.2rem;color:#d5e3f2}
+.buch{max-width:56rem;margin-inline:auto;padding:0 1.25rem 4rem}
+.buch>section{padding-top:3rem}
+.zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.zahlen div{border:1px solid var(--linie);border-top:5px solid var(--blau);padding:1rem;line-height:1.35}
+.zahlen b{display:block;font:700 2.2rem/1.1 Oswald,sans-serif;color:var(--navy)}
+.inhalt{columns:2;column-gap:2.5rem;padding-left:1.3rem;margin-top:2rem}.inhalt li{margin-bottom:.35rem;break-inside:avoid}
+.erkenntnis{border-left:6px solid var(--blau);background:var(--blau-hell);padding:1.3rem 1.5rem;margin-top:2rem}
+.erkenntnis h2{font-size:1.35rem}
+.phasen{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.phasen article{border:1px solid var(--linie);padding:1.2rem 1.3rem}
+figure{margin:2rem 0 0}figcaption{color:var(--leise);margin-top:.6rem}
+.verlauf{display:block;width:100%;height:auto}
+.rolle{overflow-x:auto;margin-top:1.5rem}
+table{border-collapse:collapse;width:100%}
+.stapel{margin-top:1.3rem}.stapel code{overflow-wrap:normal}
+th,td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-bottom:1px solid var(--linie)}
+thead th{background:var(--navy);color:#fff}
+tbody th{font-weight:700}
+.schritte{padding-left:1.4rem;margin-top:1.2rem}.schritte>li{margin-bottom:1.6rem;padding-left:.3rem}.schritte>li::marker{font-weight:700;color:var(--blau)}
+pre{background:#081829;color:#eaf2fb;padding:.9rem 1.1rem;border-radius:.4rem;overflow-x:auto;margin:.7rem 0 0;font:.98rem/1.6 Consolas,Menlo,monospace}
+code{font-family:Consolas,Menlo,monospace;font-size:.95em;overflow-wrap:anywhere}
+dl.woerter{margin:1rem 0 0}.woerter dt{font-weight:700;color:var(--navy);margin-top:.9rem}.woerter dd{margin:0}
+@media screen and (max-width:44rem){
+  .zahlen{grid-template-columns:1fr 1fr}.phasen{grid-template-columns:1fr}.inhalt{columns:1}
+  .stapel thead{position:absolute;left:-999px}.stapel tr{display:block;border-bottom:1px solid var(--linie);padding:.8rem 0}
+  .stapel th,.stapel td{display:block;border:0;padding:.15rem 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:22mm 18mm 20mm}
+@media print{
+  body{font-size:11pt}p{max-width:none}.oben,.fuss,.sprung,.nur-web{display:none!important}
+  .buchkopf{padding:9mm 7mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.buchkopf .breite,.buch{padding-inline:0;max-width:none}
+  h1{font-size:27pt}h2{font-size:17pt;break-after:avoid}h3,dt{break-after:avoid}.buch>section{padding-top:6mm}th,td{padding:1.6mm 2.5mm}.schritte>li{margin-bottom:3mm}.stapel{margin-top:4mm}
+  .zahlen div,.erkenntnis,thead th,pre{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .zahlen,.erkenntnis,.phasen article,figure,tr,.schritte>li,pre{break-inside:avoid}
+  .zahlen{grid-template-columns:repeat(4,1fr)}.phasen{grid-template-columns:1fr 1fr}
+  .buch a{color:inherit;text-decoration:none}pre{white-space:pre-wrap}
+}

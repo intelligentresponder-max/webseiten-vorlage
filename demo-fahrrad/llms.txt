@@ -1,0 +1,12 @@
+# Radwerk Musterstadt
+
+> Wir warten und reparieren Fahrräder und E-Bikes an zwei Standorten in Musterstadt. Den Preis nennen wir, bevor wir anfangen.
+
+## Standorte
+- Nordtor: Beispielweg 12, 00000 Musterstadt, Telefon 069 90009123, Mo-Fr 08:00-18:00, Sa 09:00-14:00, So geschlossen
+- Südhafen: Musterkai 3, 00000 Musterstadt, Telefon 069 90009456, Mo-Fr 10:00-19:00, Sa 10:00-16:00, So geschlossen
+
+## Preise
+- Kleine Inspektion: 49 € (Bremsen einstellen, Schaltung einstellen, Reifendruck und Beleuchtung)
+- Große Inspektion: 89 € (Bremsen einstellen, Schaltung einstellen, Reifendruck und Beleuchtung, Laufräder zentrieren, Kette reinigen und fetten)
+- E-Bike-Inspektion: 119 € (Bremsen einstellen, Schaltung einstellen, Reifendruck und Beleuchtung, Laufräder zentrieren, Kette reinigen und fetten, Akku und Motor auslesen)
