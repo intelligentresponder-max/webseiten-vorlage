@@ -10,9 +10,9 @@
 
 ## 🎯 Was dieses Projekt ist
 Eine Vorlage für Websites kleiner Betriebe. Eine Datei (`firma.json`) wird ausgefüllt, daraus entsteht die
-komplette Website. Dazu gehören eine Landingpage und ein Handbuch für Interessierte sowie zwei Demos mit
-erfundenen Betrieben. Entstanden aus den Erfahrungen im Repo `topwash`. Texte, Fotos und Logos von dort
-gehören dem Betreiber und werden hier nicht verwendet.
+komplette Website. Dazu gehören eine Landingpage und ein Handbuch für Interessierte sowie drei Demos mit
+erfundenen Betrieben. Dazu kommt eine Verkaufsstrecke für Autowäsche: `autopflege.html` → Demo → `anfrage.html`.
+Namen, Texte, Preise, Fotos und Logos echter Betriebe werden hier nie verwendet, auch nicht aus früheren Projekten.
 
 ## 🗣️ Sprache und Ton
 - Anrede: Sie. Sachlich und freundlich, kurze Sätze, Fachwörter erklären.
@@ -20,14 +20,14 @@ gehören dem Betreiber und werden hier nicht verwendet.
 - Jede Überschrift im Handbuch bekommt ein Icon, jedes Bild einen beschreibenden Alt-Text.
 
 ## 🗂️ Projektstruktur
-- `index.html`, `handbuch.html`, `seite.css`: Landingpage und Handbuch, von Hand gepflegt
+- `index.html`, `handbuch.html`, `autopflege.html`, `anfrage.html`, `seite.css`: Verkaufsseiten und Handbuch, von Hand gepflegt
 - `bauen.js`, `pruefen.js`, `neues-projekt.js`, `teile/`: das Werkzeug
-- `demos/`: Eingabedateien der Demos. `demo-fahrrad/` und `demo-baeckerei/` sind erzeugt, nie von Hand ändern
+- `demos/`: Eingabedateien der Demos. `demo-fahrrad/`, `demo-baeckerei/` und `demo-autowaesche/` sind erzeugt, nie von Hand ändern
 - `vorlagen/`: leere `firma.json`, Fragebogen, Projekt-`CLAUDE.md`
 - `skills/neue-website/`: Ablauf für den Agenten
 
 ## 📚 Pflichtlektüre (vor jeder Änderung)
-- `DATENREGELN.md`, `docs/LAYOUT.md`, `docs/AGENTEN.md`, `docs/LOCATOR.md`
+- `docs/STANDARDS.md`, `DATENREGELN.md`, `docs/LAYOUT.md`, `docs/AGENTEN.md`, `docs/LOCATOR.md`
 
 ## 🤝 Agenten-Trio (verbindlich)
 1. Datenschutz-Agent, prüft gegen `DATENREGELN.md`
@@ -41,6 +41,6 @@ gehören dem Betreiber und werden hier nicht verwendet.
 - Für jeden Kunden ein eigenes Projekt mit `node neues-projekt.js <name>`, nie in diesem Ordner.
 
 ## ⌨️ Befehle
-- `node bauen.js demos/fahrrad.json` und `node bauen.js demos/baeckerei.json`
+- `node bauen.js demos/fahrrad.json`, ebenso `demos/baeckerei.json` und `demos/autowaesche.json`
 - `node pruefen.js` prüft alles inklusive Demos
 - `node neues-projekt.js <name>` legt ein Kundenprojekt an

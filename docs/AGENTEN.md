@@ -19,6 +19,9 @@ Jede inhaltliche Änderung durchläuft drei Prüfungen nacheinander. Findet eine
 ## 📝 Audit-Notizen
 | Datum | Fund | Gelöst durch |
 |---|---|---|
-| 24.12.2026 | Datenschutz: Entwurf enthielt keine Kundendaten, Texte oder Fotos aus `topwash`; Demos nur mit erfundenen Angaben | keine Änderung nötig |
+| 24.12.2026 | Datenschutz: Entwurf enthielt keine Kundendaten, Texte oder Fotos echter Betriebe; Demos nur mit erfundenen Angaben | keine Änderung nötig |
 | 24.12.2026 | Branding: Menü-Knopf war auch am Computer sichtbar, zweiter Knopf im Startbereich schlecht lesbar | `teile/stil.css`, `seite.css` |
 | 24.12.2026 | Review: PDF druckte Tabellen in der Handy-Ansicht | Regel gilt nur noch am Bildschirm |
+| 28.12.2026 | Datenschutz: Zwischenstand der Autowäsche-App enthielt Paketnamen und Preise eines echten Betriebs | Neuer erfundener Betrieb mit eigenen Paketen und Preisen |
+| 28.12.2026 | Review: Zwischenstand warb mit einem Zertifikat, das es nicht gibt, und meldete eine Reservierung, die niemand bekam | Beides entfernt, Merkzettel sagt klar „keine Reservierung“, Regeln 1 und 2 in `docs/STANDARDS.md` |
+| 28.12.2026 | Review: Demos trugen `noindex`, standen aber in ihrer Sitemap | `bauen.js`, neue Prüfregel in `pruefen.js` |

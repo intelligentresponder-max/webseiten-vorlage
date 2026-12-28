@@ -7,7 +7,7 @@ description: Baut aus der Webseiten-Vorlage eine Website für einen Betrieb. Nut
 
 1. Existiert noch kein Projekt: in der Vorlage `node neues-projekt.js <name>` ausführen und in den neuen Ordner wechseln.
 2. `vorlagen/fragebogen.md` mit dem Nutzer durchgehen, in kleinen Blöcken. Fehlendes nachfragen, nie erfinden.
-3. `firma.json` ausfüllen. Freiwillige Listen (`vorteile`, `hinweise`, `ratgeber`, `jobs`) leer lassen, wenn nichts vorliegt.
+3. `firma.json` ausfüllen. Freiwillige Listen (`zusatz` für den Merkzettel, `vorteile`, `hinweise`, `ratgeber`, `jobs`) leer lassen, wenn nichts vorliegt.
 4. Eigenes Bild nach `bilder/` legen und in `start.bild` eintragen. Alt-Text beschreibt, was zu sehen ist.
 5. `node bauen.js`, dann `node pruefen.js`. Fehler beheben, bis „Keine Fehler gefunden“ erscheint.
 6. Trio aus `docs/AGENTEN.md` durchführen.

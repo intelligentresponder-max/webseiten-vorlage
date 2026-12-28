@@ -32,6 +32,7 @@
   "pakete": [
     { "name": "[hier eintragen: Leistung]", "preis": "[hier eintragen: Preis]", "leistungen": ["[hier eintragen]"] }
   ],
+  "zusatz": [],
   "vorteile": [],
   "hinweise": [],
   "fragen": [

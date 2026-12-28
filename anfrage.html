@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website anfragen in fünf kurzen Fragen</title>
+<meta name="description" content="Fünf Fragen zu Ihrer Autowäsche oder Fahrzeugpflege. Die Seite schreibt daraus eine fertige E-Mail, die Sie selbst absenden.">
+<link rel="canonical" href="https://intelligentresponder-max.github.io/webseiten-vorlage/anfrage.html">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Website anfragen in fünf kurzen Fragen">
+<meta property="og:description" content="Fünf Fragen zu Ihrer Autowäsche oder Fahrzeugpflege. Die Seite schreibt daraus eine fertige E-Mail, die Sie selbst absenden.">
+<meta property="og:url" content="https://intelligentresponder-max.github.io/webseiten-vorlage/anfrage.html">
+<meta property="og:image" content="https://intelligentresponder-max.github.io/webseiten-vorlage/demo-autowaesche/bilder/autowaesche-vorschau.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="seite.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<svg class="vorrat" width="0" height="0" aria-hidden="true"><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol></svg>
+<header class="oben"><div class="breite"><strong><a href="autopflege.html">Website für Autowäsche</a></strong><a href="autopflege.html#ablauf">Ablauf</a><a href="demo-autowaesche/index.html">Demo</a><a href="anfrage.html">Anfrage</a></div></header>
+<main id="inhalt">
+<section class="buchkopf"><div class="breite breite--buch"><h1>Fünf Fragen, eine fertige E-Mail</h1><p>Diese Seite schreibt aus Ihren Antworten eine E-Mail. Sie lesen sie durch und senden sie selbst ab.</p></div></section>
+<section class="abschnitt"><div class="breite breite--buch">
+<noscript><p>Für das Formular braucht Ihr Browser JavaScript. Schreiben Sie sonst direkt an <a href="mailto:andre.schwarz1@t-online.de">andre.schwarz1@t-online.de</a>.</p></noscript>
+<form class="anfrage" id="anfrage" autocomplete="on">
+<fieldset><legend>1. Was machen Sie?</legend><label class="wahlfeld"><input type="radio" name="Betrieb" value="Waschanlage" required><span>Waschanlage</span></label><label class="wahlfeld"><input type="radio" name="Betrieb" value="Waschpark oder SB-Waschplatz"><span>Waschpark oder SB-Waschplatz</span></label><label class="wahlfeld"><input type="radio" name="Betrieb" value="Fahrzeugpflege"><span>Fahrzeugpflege</span></label><label class="wahlfeld"><input type="radio" name="Betrieb" value="Mehreres davon"><span>Mehreres davon</span></label></fieldset>
+<fieldset><legend>2. Wie viele Standorte?</legend><label class="wahlfeld"><input type="radio" name="Standorte" value="Einer" required><span>Einer</span></label><label class="wahlfeld"><input type="radio" name="Standorte" value="Zwei bis drei"><span>Zwei bis drei</span></label><label class="wahlfeld"><input type="radio" name="Standorte" value="Vier bis zehn"><span>Vier bis zehn</span></label><label class="wahlfeld"><input type="radio" name="Standorte" value="Mehr als zehn"><span>Mehr als zehn</span></label></fieldset>
+<fieldset><legend>3. Was soll die Website zeigen?</legend><label class="wahlfeld"><input type="checkbox" name="Inhalte" value="Preise und Pakete"><span>Preise und Pakete</span></label><label class="wahlfeld"><input type="checkbox" name="Inhalte" value="Merkzettel mit Gesamtpreis"><span>Merkzettel mit Gesamtpreis</span></label><label class="wahlfeld"><input type="checkbox" name="Inhalte" value="Öffnungszeiten und Anfahrt"><span>Öffnungszeiten und Anfahrt</span></label><label class="wahlfeld"><input type="checkbox" name="Inhalte" value="Stellenangebote"><span>Stellenangebote</span></label></fieldset>
+<fieldset><legend>4. Gibt es schon eine Website?</legend><label class="wahlfeld"><input type="radio" name="Website" value="Nein" required><span>Nein</span></label><label class="wahlfeld"><input type="radio" name="Website" value="Ja, sie soll neu werden"><span>Ja, sie soll neu werden</span></label><label class="wahlfeld"><input type="radio" name="Website" value="Ja, sie soll ergänzt werden"><span>Ja, sie soll ergänzt werden</span></label></fieldset>
+<fieldset><legend>5. Wann soll sie fertig sein?</legend><label class="wahlfeld"><input type="radio" name="Zeitpunkt" value="So bald wie möglich" required><span>So bald wie möglich</span></label><label class="wahlfeld"><input type="radio" name="Zeitpunkt" value="In den nächsten drei Monaten"><span>In den nächsten drei Monaten</span></label><label class="wahlfeld"><input type="radio" name="Zeitpunkt" value="Noch offen"><span>Noch offen</span></label></fieldset>
+<div><label for="a-text">Möchten Sie noch etwas sagen? (freiwillig)</label><textarea id="a-text" rows="4" maxlength="800"></textarea></div>
+<div class="reihe"><button class="knopf knopf--voll" type="submit">E-Mail vorbereiten</button></div>
+</form>
+<div class="erkenntnis" id="fertig" hidden tabindex="-1"><h2><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Ihre E-Mail ist vorbereitet</h2><p>Noch ist nichts gesendet. Öffnen Sie die E-Mail und tippen Sie dort auf „Senden“.</p>
+<pre id="vorschau"></pre>
+<div class="reihe"><a class="knopf knopf--voll" id="oeffnen" href="mailto:andre.schwarz1@t-online.de">E-Mail öffnen</a><button class="knopf knopf--rand" type="button" id="kopieren">Text kopieren</button></div><p role="status" id="kopiert"></p><p>Öffnet sich nichts? Kopieren Sie den Text und senden Sie ihn an andre.schwarz1@t-online.de.</p></div>
+<h2 class="abstand"><svg class="i" aria-hidden="true"><use href="#i-schild"/></svg>Was mit Ihren Antworten passiert</h2><p>Die Antworten bleiben in Ihrem Browser, bis Sie die E-Mail selbst absenden. Mehr dazu steht im <a href="datenschutz.html">Datenschutz</a>.</p>
+</div></section>
+</main>
+<footer class="fuss"><div class="breite"><p>© 2026 André Schwarz, ASGlobal</p><nav aria-label="Rechtliches"><a href="index.html">Vorlage für andere Branchen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div></footer>
+<script>
+(function () {
+  "use strict";
+  var f = document.getElementById("anfrage"), fertig = document.getElementById("fertig"), vorschau = document.getElementById("vorschau");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = new FormData(f), t = document.getElementById("a-text").value.trim();
+    var zeilen = ["Guten Tag,", "", "ich interessiere mich für eine Website.", ""];
+    ["Betrieb", "Standorte", "Inhalte", "Website", "Zeitpunkt"].forEach(function (k) {
+      zeilen.push((k === "Website" ? "Vorhandene Website" : k) + ": " + (d.getAll(k).join("; ") || "noch offen"));
+    });
+    if (t) zeilen.push("", "Nachricht:", t);
+    zeilen.push("", "Name des Betriebs:", "Ansprechpartner:", "Telefon (freiwillig):");
+    var text = zeilen.join("\n");
+    vorschau.textContent = text;
+    document.getElementById("kopiert").textContent = "";
+    document.getElementById("oeffnen").href = "mailto:andre.schwarz1@t-online.de?subject=" + encodeURIComponent("Anfrage Website Autowäsche") + "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n"));
+    fertig.hidden = false; fertig.focus();
+  });
+  // Nachträgliche Änderungen: alte Vorschau ausblenden, damit nie ein veralteter Text gesendet wird.
+  f.addEventListener("input", function () { fertig.hidden = true; });
+  document.getElementById("kopieren").addEventListener("click", function () {
+    var s = document.getElementById("kopiert");
+    var markiere = function () { getSelection().selectAllChildren(vorschau); s.textContent = "Bitte den markierten Text kopieren."; };
+    if (!navigator.clipboard) return markiere();
+    navigator.clipboard.writeText(vorschau.textContent).then(function () { s.textContent = "Kopiert."; }, markiere);
+  });
+})();
+</script>
+</body>
+</html>

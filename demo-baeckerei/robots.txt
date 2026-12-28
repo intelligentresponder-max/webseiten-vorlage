@@ -1,3 +1,2 @@
 User-agent: *
 Allow: /
-Sitemap: https://intelligentresponder-max.github.io/webseiten-vorlage/demo-baeckerei/sitemap.xml

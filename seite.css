@@ -74,15 +74,30 @@ h3 .i{width:1.4rem;height:1.4rem}
 
 /* Demos, Inhalt, Eignung */
 .demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin-top:2rem}
-.demos a{display:block;text-decoration:none;color:inherit}
+.demos>a{display:block;text-decoration:none;color:inherit}
 .demos img{border:1px solid var(--linie);border-radius:.5rem}
 .demos h3{margin-top:1rem;text-decoration:underline}
 .liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 2.5rem;margin-top:2rem}
 .liste p{margin-top:.4rem}
 .wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;margin-top:2rem}
 .wahl ul{padding-left:1.2rem;margin:.8rem 0 0}.wahl li{margin-bottom:.5rem}
+/* Verkaufsseite und Anfrage */
+.held-zwei{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center}
+.demos--eins{align-items:center}
+.haken{list-style:none;padding:0;margin:1.2rem 0 0}.haken li{display:flex;gap:.7rem;margin-bottom:.8rem}.haken .i{color:var(--blau)}
+.stufen{list-style:none;counter-reset:s;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:2rem}
+.stufen li{counter-increment:s;border-top:5px solid var(--blau);padding-top:.9rem}.stufen h3::before{content:counter(s) ". "}
+.abschluss{background:var(--navy);color:#fff}.abschluss h2{color:#fff}
+details{border-bottom:1px solid var(--linie)}summary{cursor:pointer;font-weight:700;padding:1rem 0;font-size:1.1rem}details p{margin:0 0 1.2rem}
+.anfrage{display:grid;gap:2rem}.anfrage fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6rem}
+.anfrage legend{font-weight:700;font-size:1.2rem;color:var(--navy);padding:0;margin-bottom:.7rem}
+.wahlfeld{display:flex;align-items:center;gap:.8rem;min-height:3.1rem;padding:.5rem 1rem;border:2px solid var(--linie);border-radius:.4rem;cursor:pointer}
+.wahlfeld:has(:checked){border-color:var(--blau);background:var(--blau-hell)}.wahlfeld input{width:1.35rem;height:1.35rem;flex:none;accent-color:var(--blau)}
+.anfrage textarea{display:block;width:100%;margin-top:.5rem;padding:.7rem;border:1px solid #6d8cad;border-radius:.4rem;font:inherit}
+#vorschau{white-space:pre-wrap;font-family:inherit}button.knopf{font:inherit;font-weight:700;cursor:pointer;background:none}button.knopf--voll{background:var(--blau)}
+.abstand{margin-top:3rem}
 @media(max-width:30rem){.oben strong{flex-basis:100%}}
-@media(max-width:52rem){.probe,.demos,.wahl{grid-template-columns:minmax(0,1fr)}.liste{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}}
+@media(max-width:52rem){.held-zwei,.probe,.demos,.wahl{grid-template-columns:minmax(0,1fr)}.liste{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}}
 
 /* Handbuch */
 .buchkopf{background:var(--navy);color:#fff;padding-block:clamp(2rem,5vw,3.5rem)}

@@ -34,6 +34,7 @@ img{max-width:100%;height:auto;display:block}
 .knopf{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.9rem;padding:.55rem 1.3rem;border-radius:.6rem;font:inherit;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .knopf--voll{background:var(--marke-600);color:#fff}.knopf--voll:hover{background:var(--marke-700)}
 .knopf--rand{border-color:currentColor;color:var(--marke-700)}
+button.knopf--rand{background:#fff}
 .knopf--weiss{background:#fff;color:var(--marke-900)}
 .reihe{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
 .held{background:var(--marke-900);color:#fff}
@@ -58,6 +59,12 @@ img{max-width:100%;height:auto;display:block}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--linie);vertical-align:top}
 thead th{background:var(--marke-900);color:#fff}
+.merkzettel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem;margin-top:2rem}
+.merkzettel fieldset{border:0;padding:0;margin:0}.merkzettel legend{font-weight:700;font-size:1.2rem;padding:0;margin-bottom:.6rem}
+.merkzettel label{display:flex;gap:.8rem;align-items:center;min-height:3rem;padding:.5rem .9rem;margin-bottom:.5rem;background:#fff;border:2px solid var(--linie);border-radius:.6rem;cursor:pointer}
+.merkzettel label:has(:checked){border-color:var(--marke-600)}.merkzettel label b{margin-left:auto;white-space:nowrap}
+.merkzettel input{width:1.35rem;height:1.35rem;flex:none;accent-color:var(--marke-600)}
+.zettel{background:#fff;border:2px dashed var(--marke-600);border-radius:.8rem;padding:1.3rem;align-self:start}.zettel p{margin-top:0}
 .zeiten{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1.5rem;margin:1rem 0 0}.zeiten dt{font-weight:600}.zeiten dd{margin:0}
 .status{font-weight:700;margin-top:.8rem}.status--offen{color:#0b6b3a}.status--zu{color:#a02a1c}
 details{border-bottom:1px solid var(--linie)}
@@ -92,4 +99,4 @@ details p{margin:0 0 1.2rem}
   .chat-knopf{bottom:4.75rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.kopf,.leiste,.chat-knopf,.chat-fenster,.demo-hinweis{display:none!important}}
+@media print{.druckt-zettel .kopf,.druckt-zettel .fuss,.druckt-zettel main>:not(#merkzettel-bereich),.druckt-zettel fieldset,.druckt-zettel .zettel .knopf{display:none!important}.kopf,.leiste,.chat-knopf,.chat-fenster,.demo-hinweis{display:none!important}}

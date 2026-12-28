@@ -16,6 +16,7 @@
 ## 💶 Leistungen
 - Drei bis fünf Leistungen mit Preis und Inhalt:
 - Was wird am häufigsten gekauft?
+- Gibt es Zusatzleistungen mit festem Preis (für den Merkzettel)?
 
 ## ❓ Kundenfragen
 - Welche fünf Fragen hören Sie am Telefon ständig? Und Ihre Antworten?

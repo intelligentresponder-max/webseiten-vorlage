@@ -11,7 +11,7 @@ wird erzeugt und nie von Hand geändert.
 - Keine Paragrafen in Rechtstexten nennen.
 
 ## 📚 Pflichtlektüre
-- `DATENREGELN.md`, `docs/LAYOUT.md`, `docs/AGENTEN.md`, `docs/LOCATOR.md`
+- `docs/STANDARDS.md`, `DATENREGELN.md`, `docs/LAYOUT.md`, `docs/AGENTEN.md`, `docs/LOCATOR.md`
 
 ## 📏 Regeln
 - Fehlt eine Angabe: nachfragen, nie erfinden. Das gilt besonders für Preise, Bewertungen und Siegel.
