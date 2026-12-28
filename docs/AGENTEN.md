@@ -25,3 +25,5 @@ Jede inhaltliche Änderung durchläuft drei Prüfungen nacheinander. Findet eine
 | 28.12.2026 | Datenschutz: Zwischenstand der Autowäsche-App enthielt Paketnamen und Preise eines echten Betriebs | Neuer erfundener Betrieb mit eigenen Paketen und Preisen |
 | 28.12.2026 | Review: Zwischenstand warb mit einem Zertifikat, das es nicht gibt, und meldete eine Reservierung, die niemand bekam | Beides entfernt, Merkzettel sagt klar „keine Reservierung“, Regeln 1 und 2 in `docs/STANDARDS.md` |
 | 28.12.2026 | Review: Demos trugen `noindex`, standen aber in ihrer Sitemap | `bauen.js`, neue Prüfregel in `pruefen.js` |
+| 28.12.2026 | Datenschutz: Idee, Kunden nach zehn Kontakten zu fragen, hätte Daten Dritter ohne deren Ja gesammelt | Kunde gibt den Text selbst weiter, Regel 10 in `docs/STANDARDS.md` |
+| 28.12.2026 | Review: Barrierefreiheit vor dem Versprechen getestet, 8 Seiten in 2 Breiten ohne automatischen Fund (axe-core, WCAG 2.2 AA) | Formulierung „gebaut nach den Regeln“, keine Bescheinigung |

@@ -141,3 +141,20 @@ dl.woerter{margin:1rem 0 0}.woerter dt{font-weight:700;color:var(--navy);margin-
   .zahlen{grid-template-columns:repeat(4,1fr)}.phasen{grid-template-columns:1fr 1fr}
   .buch a{color:inherit;text-decoration:none}pre{white-space:pre-wrap}
 }
+
+/* 💶 Angebotsformular und Angebotsvorlage */
+.sprachen{display:flex;flex-wrap:wrap;gap:.3rem 1rem}.sprachen [aria-current]{text-decoration:underline;font-weight:700}
+.buchkopf .klein{font-size:1rem}.leise{color:var(--leise)}
+.nurleser{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.anfrage--angebot{gap:3rem}.anfrage--angebot fieldset{margin-top:1.2rem}.anfrage .einspaltig{grid-template-columns:minmax(0,1fr)}
+.paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem;margin-top:1.2rem}
+.feld label{font-weight:700}.feld .leise{margin:.3rem 0 0}.anfrage section>.feld{margin-top:1.4rem}
+.anfrage input:not([type=radio],[type=checkbox]),.anfrage select,.werkzeug input:not([type=radio],[type=checkbox]),.werkzeug select,.werkzeug textarea{display:block;width:100%;min-height:2.95rem;margin-top:.35rem;padding:.5rem .7rem;border:1px solid #6d8cad;border-radius:.4rem;background:#fff;color:var(--text);font:inherit}
+.anfrage [aria-invalid]{border:2px solid #b3261e}.feldfehler{color:#b3261e;font-weight:600;margin:.35rem 0 0}
+.wahlfeld--hoch{align-items:flex-start;height:100%}.wahlfeld--hoch input{margin-top:.2rem}.preis{color:#17599f;font-weight:700;white-space:nowrap}
+.extra{display:grid;grid-template-rows:1fr auto;gap:.4rem}.ist-drin .wahlfeld{background:#f3f6f9;cursor:default}.menge{display:flex;align-items:center;gap:.8rem}.anfrage .menge input{width:6rem;margin:0}
+.enthalten{color:#1c6b3a;font-weight:700;margin:0}
+.drei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.2rem 2rem;margin-top:1rem}.drei h4{margin:0;font-size:1.05rem}.drei ul{margin:.5rem 0 0;padding-inline-start:1.2rem}.erkenntnis .leise{color:#44525f}
+.summe{border:2px solid var(--blau);border-radius:.6rem;padding:1.4rem 1.5rem}.summe ul{margin:.8rem 0 0;padding-inline-start:1.2rem}#summe-preis{font-size:1.35rem;font-weight:700;color:var(--navy)}.summe .knopf{margin-top:1.2rem}
+.abschluss a:not(.knopf){color:#fff}
+.ist-drin .preis{display:none}

@@ -42,3 +42,20 @@
 - Reihenfolge: Aufmerksamkeit, Interesse, Wunsch, Handlung. Je Abschnitt ein Gedanke, je Seite ein Ziel.
 - Grenzen des Angebots stehen auf der Seite, nicht im Kleingedruckten.
 - Preise nur zeigen, wenn sie beschlossen sind.
+
+## 9. 💶 Angebote und Pakete
+- Preise stehen nur in `angebot/preise.json`. Solange `freigegeben` auf `false` steht, zeigen die Formulare keine Preise und die Vorlage druckt „Entwurf“.
+- Suchmaschinen-Grundlagen und Barrierefreiheit sind in jedem Paket enthalten, auch im kleinsten. Nie als Zusatz verkaufen.
+- Nur anbieten, was der Baukasten heute kann. Alles andere ist eine Wunschfunktion und wird einzeln geprüft.
+- Kein „bester Preis“ und kein „günstigster Anbieter“, das müsste man beweisen. „Festpreis“ stimmt.
+- Heutige Kosten des Kunden dienen nur dem Vergleich. Alle zahlen für dieselbe Leistung denselben Preis.
+- Keinen Platz bei Google versprechen und keine vollständige Barrierefreiheit bescheinigen.
+
+## 10. 🤝 Empfehlungen und Neuigkeiten
+- Der Kunde gibt den Text selbst weiter. Nie nach Kontaktdaten anderer Personen fragen und sie nie anschreiben.
+- Die Belohnung gibt es für einen neuen Kunden, nie für eine gute Bewertung. Wer empfiehlt, sagt dazu, dass er etwas bekommt.
+- Neuigkeiten nur nach eigenem Häkchen und Bestätigung per E-Mail. Das Häkchen ist nie vorausgewählt.
+
+## 11. 🌍 Sprachen
+- Deutsch ist die Vorlage. `node pruefen.js` meldet fehlende Texte in anderen Sprachen. Ⓟ
+- Eine neue Sprache geht erst online, wenn ein Mensch sie gegengelesen hat, der sie gut spricht.
