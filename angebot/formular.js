@@ -4,7 +4,7 @@
   var f = document.getElementById("anfrage"), P = ANGEBOT.preise, T = ANGEBOT.sprachen[f.dataset.sprache], R = RECHNEN;
   var $ = function (id) { return document.getElementById(id); }, geld = function (n) { return R.geld(n, P, T.locale); };
   var MAIL = "andre.schwarz1@t-online.de", fertig = $("fertig");
-  var jetzt = new Date(), HEUTE = new Date(jetzt.getTime() - jetzt.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), AKTION = P.freigegeben ? R.aktion(P, HEUTE) : null;
+  function rabattTag() { return P.freigegeben ? R.berlin(new Date()).tag : ""; }
   function setze(k, o) { return T[k].replace(/\{(\w+)\}/g, function (_, n) { return o[n]; }); }
   function paket() { return P.pakete.find(function (p) { return p.id === f.elements.paket.value; }); }
   function standorte() { return Math.min(Math.max(parseInt(f.elements.standorte.value, 10) || 1, 1), 10); }
@@ -26,9 +26,9 @@
       var hinweis = d.querySelector(".enthalten"); hinweis.hidden = !drin; hinweis.textContent = T.enthalten + (drin > 1 ? ": " + drin : "");
       if (menge) menge.hidden = !box.checked;
     });
-    var r = R.rechne(P, auswahl(), AKTION ? HEUTE : ""), ul = $("summe-liste"); ul.textContent = "";
+    var r = R.rechne(P, auswahl(), rabattTag()), ul = $("summe-liste"); ul.textContent = "";
     r.zeilen.forEach(function (z) { var li = document.createElement("li"); li.textContent = name(z) + (P.freigegeben ? ": " + geld(z.summe) : ""); ul.appendChild(li); });
-    if (r.nachlass) { var n = document.createElement("li"); n.textContent = r.aktion.name + ", " + setze("aktion.zeile", { p: r.aktion.prozent }) + ": −" + geld(r.nachlass); ul.appendChild(n); }
+    if (r.nachlass) { var n = document.createElement("li"); n.textContent = T["aktion." + r.aktion.id] + ", " + setze("aktion.zeile", { p: r.aktion.prozent }) + ": −" + geld(r.nachlass); ul.appendChild(n); }
     if (r.abo) { var li = document.createElement("li"); li.textContent = T["abo." + r.abo.id] + (P.freigegeben ? ": " + geld(r.abo.preis) + " " + T.monat : ""); ul.appendChild(li); }
     $("summe-preis").textContent = P.freigegeben ? T.einmalig + ": " + geld(r.einmalig) + (r.monatlich ? " · " + T.monatlich + ": " + geld(r.monatlich) : "") : T["preis.folgt"];
   }
@@ -36,10 +36,8 @@
     var t = s.dataset.preis.split(":"), liste = { paket: P.pakete, extra: P.extras, abo: P.abos }[t[0]];
     s.textContent = geld(liste.find(function (x) { return x.id === t[1]; }).preis) + (t[0] === "abo" ? " " + T.monat : "");
   });
-  if (AKTION) {
-    var d = AKTION.bis.split("-"), kasten = $("aktion"); kasten.hidden = false; $("aktion-name").textContent = AKTION.name;
-    $("aktion-text").textContent = setze("aktion.text", { p: AKTION.prozent, d: new Date(+d[0], d[1] - 1, +d[2]).toLocaleDateString(T.locale, { day: "numeric", month: "long", year: "numeric" }) });
-  }
+  // Wechselt der Tag oder endet die Aktion, rechnet das Formular sofort neu und verwirft eine alte Vorschau.
+  document.addEventListener("rabattwechsel", function () { fertig.hidden = true; zeige(); });
   function pruefe() {
     var erstes = null;
     ["betrieb", "person", "email"].forEach(function (n) {
@@ -49,19 +47,19 @@
     $("gesamtfehler").hidden = !erstes; return erstes;
   }
   function text() {
-    var v = function (n) { return f.elements[n].value.trim(); }, a = auswahl(), r = R.rechne(P, a, AKTION ? HEUTE : ""), z = [T["mail.anrede"], ""];
+    var v = function (n) { return f.elements[n].value.trim(); }, a = auswahl(), r = R.rechne(P, a, rabattTag()), z = [T["mail.anrede"], ""];
     var ohneStern = function (k) { return T[k].replace(/\s*[*(].*$/, ""); };
     z.push(ohneStern("betrieb") + ": " + v("betrieb"), ohneStern("person") + ": " + v("person"), ohneStern("email") + ": " + v("email"));
     if (v("telefon")) z.push(ohneStern("telefon") + ": " + v("telefon"));
     z.push(T["branche." + v("branche")], ohneStern("standorte").replace("?", "") + ": " + standorte(), "");
-    r.zeilen.forEach(function (x) { z.push("- " + name(x)); }); if (r.nachlass) z.push("- " + r.aktion.name + ", " + setze("aktion.zeile", { p: r.aktion.prozent }));
+    r.zeilen.forEach(function (x) { z.push("- " + name(x)); }); if (r.nachlass) z.push("- " + T["aktion." + r.aktion.id] + ", " + setze("aktion.zeile", { p: r.aktion.prozent }));
     if (r.abo) z.push("- " + T["abo." + r.abo.id]);
     if (P.freigegeben) z.push($("summe-preis").textContent);
     if (v("wunsch")) z.push("", T.wunsch + ": " + v("wunsch"));
     if (v("heute")) z.push(T["mail.heute"] + ": " + v("heute"));
     if (v("termin")) z.push(T["mail.termin"] + ": " + v("termin"));
     z.push("", T["mail.empfehlen"] + ": " + T[f.elements.empfehlen.checked ? "ja" : "nein"], T["mail.infos"] + ": " + T[f.elements.infos.checked ? "ja" : "nein"]);
-    z.push("", T["mail.code"] + ":", R.schreibe(a, f.dataset.sprache));
+    z.push("", T["mail.code"] + ":", R.schreibe(a, f.dataset.sprache, r.nachlass ? r.aktion.tag : ""));
     return z.join("\n");
   }
   f.addEventListener("submit", function (ev) {

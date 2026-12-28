@@ -23,8 +23,10 @@
     return { paket: $("w-paket").value, extras: x, abo: $("w-abo").value };
   }
   function setzeText(T, k, o) { return T[k].replace(/\{(\w+)\}/g, function (_, n) { return o[n]; }); }
+  // Ist die Aktion am Tag des Angebots schon vorbei, gilt der reguläre Preis.
+  function rabattTag() { var t = $("w-rabatttag").value, akt = R.aktion(P, t); return akt && $("w-datum").value <= akt.bis ? t : ""; }
   function zeichne() {
-    var c = $("w-sprache").value, T = S[c], a = auswahl(), r = R.rechne(P, a, $("w-datum").value), geld = function (n) { return R.geld(n, P, T.locale); };
+    var c = $("w-sprache").value, T = S[c], a = auswahl(), r = R.rechne(P, a, rabattTag()), geld = function (n) { return R.geld(n, P, T.locale); };
     var tag = function (v, plus) { if (!v) return "–"; var t = v.split("-"), d = new Date(+t[0], t[1] - 1, +t[2] + (plus || 0)); return d.toLocaleDateString(T.locale, { day: "2-digit", month: "long", year: "numeric" }); };
     var kunde = $("w-kunde").value.trim(), betrieb = kunde.split("\n")[0] || "", rabatt = zahl($("w-rabatt").value), wp = zahl($("w-wunschpreis").value), wunsch = $("w-wunsch").value.trim();
     var liste = function (k, o, art) { var u = el(art || "ul"); T[k].forEach(function (t) { u.appendChild(el("li", t.replace(/\{(\w+)\}/g, function (_, n) { return (o || {})[n]; }))); }); return u; };
@@ -52,11 +54,16 @@
       return [T[z.art + "." + z.id], text, String(z.menge), geld(z.einzel), geld(z.summe)];
     });
     if (r.frei.length) zeilen.splice(1, 0, [T.enthalten, r.frei.map(function (x) { return (x.menge > 1 ? x.menge + " × " : "") + T["extra." + x.id]; }).join(", "), "", "", geld(0)]);
-    if (r.nachlass) zeilen.push([r.aktion.name, setzeText(T, "aktion.zeile", { p: r.aktion.prozent }), "", "", "−" + geld(r.nachlass)]);
     if (wunsch) zeilen.push([T["a.wunsch"], wunsch, "1", geld(wp), geld(wp)]);
-    var summe = r.einmalig + (wunsch ? wp : 0); rabatt = Math.min(rabatt, summe);
+    if (r.nachlass && wunsch) r.nachlass = Math.round((r.regulaer + wp) * r.aktion.prozent / 100); // auch die Wunschfunktion ist eine einmalige Leistung
+    var summe = r.regulaer - r.nachlass + (wunsch ? wp : 0); rabatt = Math.min(rabatt, summe);
+    if (r.nachlass) zeilen.push([T["aktion." + r.aktion.id], setzeText(T, "aktion.zeile", { p: r.aktion.prozent }), "", "", "−" + geld(r.nachlass)]);
     if (rabatt) zeilen.push([T["a.rabatt"], "", "", "", "−" + geld(rabatt)]);
     tabelle(T["a.einmalig"], zeilen, T["a.summe"], summe - rabatt);
+    if (r.nachlass) { // Bedingungen stehen direkt beim Preis, nicht im Kleingedruckten
+      var regeln = liste("aktion.regeln.liste", { b: tag(r.aktion.bis) });
+      blatt.appendChild(block(T["aktion.regeln"], el("p", T["a.regulaer"] + ": " + geld(summe + r.nachlass)), regeln));
+    }
     if (r.abo) tabelle(T["a.laufend"], [[T["abo." + r.abo.id], setzeText(T, "abo." + r.abo.id + ".text", { m: r.abo.minuten }), "1", geld(r.abo.preis), geld(r.abo.preis)]], T["a.summe.monat"], r.abo.preis);
     blatt.appendChild(el("p", T["a.steuer"]));
     var alt = zahl($("w-heute").value); if (alt) blatt.appendChild(el("p", setzeText(T, "a.vergleich", { alt: geld(alt), neu: geld(r.monatlich) })));
@@ -64,7 +71,7 @@
     blatt.appendChild(block(T.standard, mit(el("div", undefined, "drei"), mit(el("div"), el("h4", T["standard.seo"]), liste("standard.seo.liste")), mit(el("div"), el("h4", T["standard.bf"]), liste("standard.bf.liste")), mit(el("div"), el("h4", T["standard.mehr"]), liste("standard.mehr.liste"))), el("p", T["standard.grenze"])));
     blatt.appendChild(block(T["a.nicht"], liste("a.nicht.liste", { s: geld(P.stundensatz) })));
     blatt.appendChild(block(T["a.ablauf"], liste("a.ablauf.liste", null, "ol"), $("w-fertig").value ? el("p", setzeText(T, "a.termin", { d: tag($("w-fertig").value) })) : null));
-    blatt.appendChild(block(T["a.zahlung"], el("p", setzeText(T, "a.zahlung.text", { p: P.anzahlungProzent }))));
+    blatt.appendChild(block(T["a.zahlung"], el("p", setzeText(T, r.nachlass ? "a.zahlung.rabatt" : "a.zahlung.text", { p: P.anzahlungProzent }))));
     if ($("w-empfehlung").checked) blatt.appendChild(block(T["a.empfehlung"], el("p", setzeText(T, "a.empfehlung.text", { n: P.empfehlung.hoechstens, m: P.empfehlung.beratungMinuten }))));
     blatt.appendChild(block(T["a.zusage"], el("p", T["a.zusage.text"]), mit(el("div", undefined, "unterschrift"), el("span", T["a.ort"]), el("span", T["a.unterschrift"]))));
   }
@@ -73,12 +80,12 @@
     var a = R.lies(t, P);
     if (!a) { m.textContent = "Kein Angebots-Code gefunden. Bitte unten von Hand auswählen."; return; }
     var T = S[a.sprache] || DE; if (S[a.sprache]) $("w-sprache").value = a.sprache;
-    $("w-paket").value = a.paket; $("w-abo").value = a.abo; P.extras.forEach(function (x) { $("x-" + x.id).value = a.extras[x.id] || 0; });
+    $("w-rabatttag").value = a.tag; $("w-paket").value = a.paket; $("w-abo").value = a.abo; P.extras.forEach(function (x) { $("x-" + x.id).value = a.extras[x.id] || 0; });
     // Zeilen „Bezeichnung: Wert“ in der Sprache des Kunden lesen
     var wert = function (k) { var n = T[k].replace(/\s*[*(].*$/, "") + ":", z = t.split(/\r?\n/).find(function (x) { return x.trim().indexOf(n) === 0; }); return z ? z.trim().slice(n.length).trim() : ""; };
     $("w-kunde").value = [wert("betrieb"), wert("person"), wert("email")].filter(Boolean).join("\n");
     $("w-heute").value = wert("mail.heute"); $("w-fertig").value = /^\d{4}-\d\d-\d\d$/.test(wert("mail.termin")) ? wert("mail.termin") : ""; $("w-wunsch").value = wert("wunsch"); $("w-wunschpreis").value = ""; $("w-rabatt").value = "";
-    m.textContent = "Übernommen: " + DE["paket." + a.paket] + ", Sprache " + T.name + "." + (wert("wunsch") ? " Achtung: Die Wunschfunktion braucht noch einen Preis." : "") + " Bitte die Adresse ergänzen und alles prüfen.";
+    m.textContent = "Übernommen: " + DE["paket." + a.paket] + ", Sprache " + T.name + "." + (wert("wunsch") ? " Achtung: Die Wunschfunktion braucht noch einen Preis." : "") + (R.aktion(P, a.tag) && !rabattTag() ? " Der Rabatt ist abgelaufen, es gilt der reguläre Preis." : rabattTag() ? " Rabatt vom " + a.tag.split("-").reverse().join(".") + ": Bitte mit dem Datum der E-Mail vergleichen." : "") + " Bitte die Adresse ergänzen und alles prüfen.";
   }
   $("w-mail").addEventListener("input", liesMail);
   $("w").addEventListener("input", zeichne); $("w").addEventListener("submit", function (e) { e.preventDefault(); });

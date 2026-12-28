@@ -184,6 +184,21 @@
  "a.ort": "Ort, Datum",
  "a.unterschrift": "Unterschrift",
  "a.entwurf": "Entwurf. Die Preise sind noch nicht freigegeben.",
- "aktion.text": "{p} % Nachlass auf Ihr Paket, bis {d}.",
- "aktion.zeile": "{p} % auf das Paket"
+ "aktion.text": "Heute {p} % auf alle einmaligen Leistungen.",
+ "aktion.zeile": "{p} % auf einmalige Leistungen",
+ "aktion.dreikoenig": "Heilige-Drei-Könige-Rabatt",
+ "aktion.blackfriday": "Black Friday Deals",
+ "aktion.einfuehrung": "Einführungsrabatt zum Start. Ab {r} gelten die regulären Preise.",
+ "aktion.danach": "Ab {r} gelten wieder die regulären Preise.",
+ "aktion.noch": "Endet in {t} Tagen und {z} Stunden, Berliner Zeit",
+ "aktion.regeln": "Bedingungen für den Rabatt",
+ "aktion.regeln.liste": [
+  "Es gilt der Rabatt des Tages, an dem Sie Ihre Anfrage per E-Mail senden.",
+  "Sie bestellen verbindlich, sobald Sie mein Angebot unterschrieben zurückschicken: spätestens am {b} um 23:59:59 Uhr Berliner Zeit.",
+  "Sie bezahlen den ganzen einmaligen Betrag am selben Kalendertag. Es zählt der Tag, an dem Sie die Überweisung beauftragen. Bitte schicken Sie den Beleg mit.",
+  "Fehlt die Bestellung oder die Zahlung, entfällt der Rabatt und es gilt der reguläre Preis.",
+  "Die monatliche Betreuung ist nicht rabattiert. Rabatte lassen sich nicht kombinieren."
+ ],
+ "a.regulaer": "Regulärer Preis ohne Rabatt",
+ "a.zahlung.rabatt": "Mit Rabatt zahlen Sie den ganzen einmaligen Betrag am Tag Ihrer Bestellung. Ohne Rabatt gilt der reguläre Preis: {p} Prozent zu Beginn, der Rest nach Ihrer Freigabe. Die Betreuung zahlen Sie monatlich, sie ist monatlich kündbar."
 }

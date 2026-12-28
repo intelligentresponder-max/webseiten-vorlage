@@ -20,7 +20,7 @@ function fehlt({ codes, sprachen, preise }) {
     const s = sprachen[c];
     for (const k of Object.keys(soll)) {
       if (s[k] === undefined || s[k] === "" || Array.isArray(soll[k]) !== Array.isArray(s[k])) f.push(`${c}.json: „${k}“ fehlt`);
-      else if (Array.isArray(soll[k]) ? soll[k].length !== s[k].length : werte(soll[k]) !== werte(s[k])) f.push(`${c}.json: „${k}“ hat andere Platzhalter oder eine andere Länge als de.json`);
+      else if (Array.isArray(soll[k]) ? soll[k].length !== s[k].length || soll[k].some((x, i) => werte(x) !== werte(s[k][i])) : werte(soll[k]) !== werte(s[k])) f.push(`${c}.json: „${k}“ hat andere Platzhalter oder eine andere Länge als de.json`);
     }
     for (const k of Object.keys(s)) if (!(k in soll)) f.push(`${c}.json: „${k}“ gibt es in de.json nicht`);
   }
@@ -28,10 +28,20 @@ function fehlt({ codes, sprachen, preise }) {
     if (!(`${art}.${x.id}` in soll)) f.push(`preise.json: ${art} „${x.id}“ hat keinen Text`);
     if (!(x.preis >= 0)) f.push(`preise.json: ${art} „${x.id}“ hat keinen gültigen Preis`);
   }
-  const a = preise.aktion;
-  if (a && !(/^\d{4}-\d\d-\d\d$/.test(a.von) && /^\d{4}-\d\d-\d\d$/.test(a.bis) && a.von <= a.bis && a.prozent > 0 && a.prozent < 100)) f.push("preise.json: aktion braucht von, bis (JJJJ-MM-TT) und prozent zwischen 1 und 99");
+  const belegt = new Set();
+  for (const a of preise.aktionen) {
+    if (!(`aktion.${a.id}` in soll)) f.push(`preise.json: Aktion „${a.id}“ hat keinen Text`);
+    const tage = Object.keys(a.tage).sort();
+    tage.forEach((t, i) => {
+      if (!/^\d{4}-\d\d-\d\d$/.test(t) || !(a.tage[t] > 0 && a.tage[t] < 100)) f.push(`preise.json: Aktion „${a.id}“, Tag „${t}“ ist ungültig`);
+      if (i && Date.parse(t) - Date.parse(tage[i - 1]) !== 864e5) f.push(`preise.json: Aktion „${a.id}“ hat eine Lücke vor ${t}`);
+      if (belegt.has(t)) f.push(`preise.json: Am ${t} laufen zwei Aktionen`); belegt.add(t);
+    });
+  }
   return f;
 }
+
+const kasten = (c, s, regeln) => `<div class="aktion" data-rabatt="${c}" hidden><p class="aktion-name" data-teil="name"></p><p data-teil="text"></p><p data-teil="danach"></p><p class="aktion-uhr" data-teil="noch"></p>${regeln ? `<details><summary>${h(s["aktion.regeln"])}</summary><ul data-teil="regeln"></ul></details>` : ""}</div>`;
 
 function formular(c, { codes, sprachen, preise }) {
   const s = sprachen[c], t = (k) => h(s[k]), url = ADRESSE + datei(c);
@@ -71,7 +81,7 @@ ${preise.freigegeben ? "" : '<meta name="robots" content="noindex">\n'}<meta pro
 <section>${kopf("werkzeug", "s1")}<div class="paar">${pflicht("betrieb", "betrieb", "text", "fehler.feld", "organization")}${pflicht("person", "person", "text", "fehler.feld", "name")}${pflicht("email", "email", "email", "fehler.mail", "email")}${feld("telefon", "telefon", "tel", ' autocomplete="tel"')}
 <div class="feld"><label for="f-branche">${t("branche")}</label><select id="f-branche" name="branche">${["auto", "handwerk", "salon", "praxis", "laden", "gastro", "andere"].map((b) => `<option value="${b}">${t("branche." + b)}</option>`).join("")}</select></div>
 ${feld("standorte", "standorte", "number", ' min="1" max="10" value="1" inputmode="numeric"')}</div></section>
-<div class="aktion" id="aktion" hidden><p id="aktion-name"></p><p id="aktion-text"></p></div>
+${kasten(c, s, true)}
 <section>${kopf("preis", "s2")}<p>${t("s2.text")}</p><fieldset><legend class="nurleser">${t("s2")}</legend>${preise.pakete.map((p) => wahl("radio", "paket", p.id, t("paket." + p.id), `${t("paket." + p.id + ".text")} ${t("runden." + p.runden)}.`, "paket:" + p.id, p.id === "basis")).join("\n")}</fieldset>
 <div class="erkenntnis"><h3>${icon("schild")}${t("standard")}</h3><div class="drei"><div><h4>${t("standard.seo")}</h4>${liste("standard.seo.liste")}</div><div><h4>${t("standard.bf")}</h4>${liste("standard.bf.liste")}</div><div><h4>${t("standard.mehr")}</h4>${liste("standard.mehr.liste")}</div></div><p class="leise">${t("standard.grenze")}</p></div></section>
 <section>${kopf("haken", "s3")}<p>${t("s3.text")}</p><fieldset><legend class="nurleser">${t("s3")}</legend>${preise.extras.filter((x) => x.id !== "standort").map((x) => `<div class="extra" data-extra="${x.id}">${wahl("checkbox", "extra", x.id, t("extra." + x.id), t(`extra.${x.id}.text`), "extra:" + x.id)}${x.max > 1 ? `<div class="menge" hidden><label for="m-${x.id}">${t("anzahl")}<span class="nurleser">: ${t("extra." + x.id)}</span></label><input id="m-${x.id}" type="number" min="1" max="${x.max}" value="1" inputmode="numeric"></div>` : ""}<p class="enthalten" hidden>${t("enthalten")}</p></div>`).join("\n")}</fieldset>
@@ -88,6 +98,7 @@ ${feld("standorte", "standorte", "number", ' min="1" max="10" value="1" inputmod
 <footer class="fuss"><div class="breite"><p>© 2026 André Schwarz, ASGlobal</p><nav aria-label="${t("rechtliches")}"><a href="index.html">${t("menue.start")}</a><a href="impressum.html" hreflang="de">${t("impressum")}</a><a href="datenschutz.html" hreflang="de">${t("datenschutz")}</a></nav></div></footer>
 <script src="angebot/daten.js"></script>
 <script src="angebot/rechnen.js"></script>
+<script src="angebot/rabatt.js"></script>
 <script src="angebot/formular.js"></script>
 </body>
 </html>
@@ -101,7 +112,7 @@ function dateien(alles) {
   for (const c of codes) aus.set(datei(c), formular(c, alles));
   const start = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
   const karten = codes.map((c) => { const s = sprachen[c]; return `<div lang="${c}" dir="${s.richtung}"><h3>${icon("mail")}${h(s["landing.titel"])}</h3><p>${h(s["landing.text"])}</p><div class="reihe"><a class="knopf knopf--voll" href="${datei(c)}" hreflang="${c}">${h(s["landing.knopf"])}</a></div></div>`; }).join("\n");
-  aus.set("index.html", start.replace(/(<!-- sprachen:anfang -->)[\s\S]*?(<!-- sprachen:ende -->)/, (_, a, b) => `${a}\n${karten}\n${b}`));
+  aus.set("index.html", start.replace(/(<!-- sprachen:anfang -->)[\s\S]*?(<!-- sprachen:ende -->)/, (_, a, b) => `${a}\n${karten}\n${b}`).replace(/(<!-- rabatt:anfang -->)[\s\S]*?(<!-- rabatt:ende -->)/, (_, a, b) => a + kasten("de", sprachen.de, false) + b));
   return aus;
 }
 function pruefe() {

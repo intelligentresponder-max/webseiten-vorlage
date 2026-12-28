@@ -184,6 +184,21 @@
  "a.ort": "Place, date",
  "a.unterschrift": "Signature",
  "a.entwurf": "Draft. The prices have not been approved yet.",
- "aktion.text": "{p}% off your package, until {d}.",
- "aktion.zeile": "{p}% off the package"
+ "aktion.text": "Today {p}% off all one-off services.",
+ "aktion.zeile": "{p}% off one-off services",
+ "aktion.dreikoenig": "Three Kings Discount",
+ "aktion.blackfriday": "Black Friday Deals",
+ "aktion.einfuehrung": "Introductory discount for our launch. Regular prices apply from {r}.",
+ "aktion.danach": "Regular prices apply again from {r}.",
+ "aktion.noch": "Ends in {t} days and {z} hours, Berlin time",
+ "aktion.regeln": "Discount conditions",
+ "aktion.regeln.liste": [
+  "The discount of the day on which you email your request applies.",
+  "Your order is binding once you return my signed quote: no later than {b} at 23:59:59 Berlin time.",
+  "You pay the full one-off amount on the same calendar day. The day on which you instruct the bank transfer counts. Please send the receipt along.",
+  "If the order or the payment is missing, the discount is void and the regular price applies.",
+  "Monthly support is not discounted. Discounts cannot be combined."
+ ],
+ "a.regulaer": "Regular price without discount",
+ "a.zahlung.rabatt": "With the discount you pay the full one-off amount on the day you order. Without it the regular price applies: {p} percent at the start, the rest after your approval. Support is paid monthly and can be cancelled monthly."
 }
