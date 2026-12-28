@@ -43,6 +43,12 @@ function liesFirma(datei) {
     s.slug = slug(s.name); s.tage = wochentage(s.zeiten, s.name);
   });
   (f.ratgeber || []).forEach((r) => { r.slug = slug(r.titel); });
+  // Merkzettel: nur wenn Zusatzleistungen eingetragen sind. Dafür braucht jeder Preis eine klare Zahl.
+  if (f.zusatz?.length) [...f.pakete, ...f.zusatz].forEach((p) => {
+    const z = /^(\d{1,5})(?:,(\d\d))? €$/.exec(p.preis || "");
+    if (!z) throw new Abbruch(`Für den Merkzettel muss der Preis bei "${p.name}" so aussehen: "49 €" oder "8,90 €". Eingetragen ist: ${p.preis}`);
+    p.cent = +z[1] * 100 + +(z[2] || 0);
+  });
   return f;
 }
 
@@ -165,7 +171,12 @@ ${wechsel(
   seite("preise.html", {
     titel: `Preise – ${f.name}`, text: `Alle Preise von ${f.name} im Überblick: ${f.pakete.map((p) => `${p.name} ${p.preis}`).join(", ")}.`,
     inhalt: abschnitt(kopfzeile("Preise und Leistungen", f.preisHinweis) + paketKarten) + (f.vergleich === false ? "" :
-      abschnitt(ueber("haken", "Im Vergleich") + `<div class="tabelle" tabindex="0" role="region" aria-label="Vergleichstabelle"><table><thead><tr><th scope="col">Leistung</th>${f.pakete.map((p) => `<th scope="col">${h(p.name)}</th>`).join("")}</tr></thead><tbody>${leistungen.map((l) => `<tr><th scope="row">${h(l)}</th>${f.pakete.map((p) => `<td>${p.leistungen.includes(l) ? "Ja" : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`, true))
+      abschnitt(ueber("haken", "Im Vergleich") + `<div class="tabelle" tabindex="0" role="region" aria-label="Vergleichstabelle"><table><thead><tr><th scope="col">Leistung</th>${f.pakete.map((p) => `<th scope="col">${h(p.name)}</th>`).join("")}</tr></thead><tbody>${leistungen.map((l) => `<tr><th scope="row">${h(l)}</th>${f.pakete.map((p) => `<td>${p.leistungen.includes(l) ? "Ja" : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`, true)) + (!f.zusatz?.length ? "" :
+      abschnitt(ueber("tuete", "Ihr Merkzettel", "Stellen Sie Ihre Wäsche zusammen und zeigen Sie den Zettel vor Ort. Das ist keine Reservierung, es wird nichts gesendet.") + `<form class="merkzettel" id="merkzettel" hidden>
+<fieldset><legend>Paket</legend>${f.pakete.map((p, i) => `<label><input type="radio" name="paket" value="${p.cent}" data-name="${h(p.name)}"${i ? "" : " checked"}><span>${h(p.name)}</span><b>${h(p.preis)}</b></label>`).join("")}</fieldset>
+<fieldset><legend>Dazu</legend>${f.zusatz.map((p) => `<label><input type="checkbox" name="zusatz" value="${p.cent}" data-name="${h(p.name)}"><span>${h(p.name)}</span><b>${h(p.preis)}</b></label>`).join("")}</fieldset>
+<div class="zettel"><p role="status" id="zettel-text"></p><p class="betrag" id="zettel-summe"></p><button class="knopf knopf--rand" type="button" id="zettel-drucken">Zettel drucken</button></div>
+</form>`, true, "merkzettel-bereich") + '<script src="@/merkzettel.js"></script>')
   });
 
   // ---- Standorte
@@ -175,7 +186,7 @@ ${wechsel(
     inhalt: abschnitt(`${kopfzeile(einer ? "Anfahrt und Kontakt" : `${f.name} ${s.name}`, s.text)}
 <div class="raster"><div>${ueber("uhr", "Öffnungszeiten")}${status(s)}${zeitenListe(s)}</div>
 <div>${ueber("ort", "Adresse")}<p>${h(s.strasse)}<br>${h(s.plz)} ${h(s.ort)}</p><p>Telefon: <a href="${tel(s.telefon)}">${h(s.telefon)}</a></p>
-<div class="reihe"><a class="knopf knopf--voll" href="${tel(s.telefon)}">${icon("telefon")}Anrufen</a><a class="knopf knopf--rand" href="${h(route(s))}" target="_blank" rel="noopener">Route in Google Maps</a></div></div></div>`)
+<div class="reihe"><a class="knopf knopf--voll" href="${tel(s.telefon)}">${icon("telefon")}Anrufen</a><a class="knopf knopf--rand" href="${h(route(s))}" target="_blank" rel="noopener noreferrer">Route in Google Maps</a></div></div></div>`)
   }));
 
   // ---- Fragen
@@ -228,8 +239,9 @@ ${block("Ihre Rechte", "Sie können Auskunft, Berichtigung, Löschung, Einschrä
 
   // ---- Hilfsdateien
   const sichtbar = [...ablage.keys()].filter((d) => !/^(404|impressum|datenschutz)/.test(d));
-  ablage.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sichtbar.map((d) => `<url><loc>${h(f.adresseImNetz + (d === "index.html" ? "" : d))}</loc></url>`).join("\n")}\n</urlset>\n`);
-  ablage.set("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${f.adresseImNetz}sitemap.xml\n`);
+  // Entwürfe und Demos bleiben aus der Suche: keine Sitemap, denn alle Seiten tragen "noindex".
+  if (!f.demo) ablage.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sichtbar.map((d) => `<url><loc>${h(f.adresseImNetz + (d === "index.html" ? "" : d))}</loc></url>`).join("\n")}\n</urlset>\n`);
+  ablage.set("robots.txt", `User-agent: *\nAllow: /\n${f.demo ? "" : `Sitemap: ${f.adresseImNetz}sitemap.xml\n`}`);
   ablage.set("llms.txt", `# ${f.name}\n\n> ${f.start.text}\n\n## Standorte\n${f.standorte.map((s) => `- ${s.name}: ${adresse(s)}, Telefon ${s.telefon}, ${Object.entries(s.zeiten).map(([t, z]) => `${t} ${z}`).join(", ")}`).join("\n")}\n\n## Preise\n${f.pakete.map((p) => `- ${p.name}: ${p.preis} (${p.leistungen.join(", ")})`).join("\n")}\n`);
   ablage.set("farben.css", `/* automatisch erzeugt aus "farbe" in firma.json */\n:root{${Object.entries(palette(f.farbe)).map(([k, v]) => `${k}:${v}`).join(";")}}\n`);
   ablage.set("symbol.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${palette(f.farbe)["--marke-600"]}"/><text x="32" y="44" font-family="Arial,sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#fff">${h([...f.name][0])}</text></svg>\n`);
@@ -247,7 +259,7 @@ ${block("Ihre Rechte", "Sie können Auskunft, Berichtigung, Löschung, Einschrä
     unbekannt: { text: "Dazu habe ich keine Antwort. Bitte rufen Sie uns an:", link: tel(erste.telefon), linktext: erste.telefon }
   };
   ablage.set("chat-daten.js", `/* automatisch erzeugt */\nwindow.CHAT_DATEN = ${JSON.stringify(chat, null, 1).replace(/</g, "\\u003c")};\n`);
-  for (const t of ["stil.css", "chat.js", "offen.js"]) ablage.set(t, fs.readFileSync(path.join(WURZEL, "teile", t)));
+  for (const t of ["stil.css", "chat.js", "offen.js", ...(f.zusatz?.length ? ["merkzettel.js"] : [])]) ablage.set(t, fs.readFileSync(path.join(WURZEL, "teile", t)));
   for (const s of fs.readdirSync(path.join(WURZEL, "schriften")).filter((x) => /source-sans/.test(x))) ablage.set("schriften/" + s, fs.readFileSync(path.join(WURZEL, "schriften", s)));
   for (const b of [f.start.bild, f.vorschaubild].filter(Boolean)) {
     const q = path.join(bilderQuelle, b);

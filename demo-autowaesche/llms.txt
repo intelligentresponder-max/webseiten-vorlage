@@ -1,0 +1,11 @@
+# Waschwerk Musterstadt
+
+> Außenwäsche ohne Termin, Innenpflege nach Anruf. Den Preis kennen Sie, bevor Sie losfahren.
+
+## Standorte
+- Musterstadt: Beispielring 12, 00000 Musterstadt, Telefon 069 90009456, Mo-Fr 08:00-19:00, Sa 08:00-18:00, So geschlossen
+
+## Preise
+- Außen: 11 € (Vorwäsche von Hand, Schaumwäsche, Trocknung)
+- Außen Plus: 17 € (Vorwäsche von Hand, Schaumwäsche, Trocknung, Felgenreinigung, Unterbodenwäsche)
+- Innen und Außen: 59 € (Vorwäsche von Hand, Schaumwäsche, Trocknung, Felgenreinigung, Unterbodenwäsche, Saugen und Wischen innen, Scheiben innen und außen)

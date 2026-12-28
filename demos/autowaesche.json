@@ -1,0 +1,55 @@
+{
+  "name": "Waschwerk Musterstadt",
+  "branche": "Autowäsche und Innenpflege",
+  "schemaTyp": "AutoWash",
+  "farbe": "#3a4fb5",
+  "adresseImNetz": "https://intelligentresponder-max.github.io/webseiten-vorlage/demo-autowaesche/",
+  "ausgabe": "../demo-autowaesche",
+  "demo": "@/../autopflege.html",
+  "hoster": "GitHub Pages (GitHub, Inc., USA)",
+  "vorschaubild": "autowaesche-vorschau.png",
+  "geschlossenAm": ["01-01", "05-01", "10-03", "12-25", "12-26"],
+  "start": {
+    "titel": "Reinfahren, abschalten, sauber weiterfahren",
+    "text": "Außenwäsche ohne Termin, Innenpflege nach Anruf. Den Preis kennen Sie, bevor Sie losfahren.",
+    "seitentitel": "Waschwerk Musterstadt – Autowäsche und Innenpflege",
+    "suchtext": "Autowäsche in Musterstadt ab 11 €: Außenwäsche ohne Termin, Innenpflege nach Anruf, alle Preise auf einen Blick.",
+    "bild": "autowaesche.svg",
+    "bildtext": "Illustration: ein gelbes Auto fährt zwischen zwei blauen Bürsten durch weißen Schaum",
+    "punkte": ["Außenwäsche ohne Termin", "Festpreise für jedes Paket", "Montag bis Samstag geöffnet"]
+  },
+  "standorte": [
+    { "name": "Musterstadt", "strasse": "Beispielring 12", "plz": "00000", "ort": "Musterstadt", "telefon": "069 90009456", "zeiten": { "Mo-Fr": "08:00-19:00", "Sa": "08:00-18:00", "So": "geschlossen" }, "text": "Die Einfahrt liegt auf der rechten Seite, direkt nach der Ampel." }
+  ],
+  "ablaufTitel": "In drei Schritten zum sauberen Auto",
+  "ablauf": [
+    { "titel": "Paket wählen", "text": "Auf dieser Website oder an der Kasse. Mit dem Merkzettel kennen Sie den Gesamtpreis vorher." },
+    { "titel": "Vorfahren", "text": "Zur Außenwäsche kommen Sie ohne Termin. Für die Innenpflege rufen Sie bitte vorher an." },
+    { "titel": "Weiterfahren", "text": "Sie bezahlen vor Ort und schauen das Ergebnis gemeinsam mit uns an." }
+  ],
+  "pakete": [
+    { "name": "Außen", "preis": "11 €", "leistungen": ["Vorwäsche von Hand", "Schaumwäsche", "Trocknung"] },
+    { "name": "Außen Plus", "preis": "17 €", "tipp": "Gut nach dem Winter", "leistungen": ["Vorwäsche von Hand", "Schaumwäsche", "Trocknung", "Felgenreinigung", "Unterbodenwäsche"] },
+    { "name": "Innen und Außen", "preis": "59 €", "leistungen": ["Vorwäsche von Hand", "Schaumwäsche", "Trocknung", "Felgenreinigung", "Unterbodenwäsche", "Saugen und Wischen innen", "Scheiben innen und außen"] }
+  ],
+  "zusatz": [
+    { "name": "Hartwachs", "preis": "9 €" },
+    { "name": "Polster reinigen, je Sitz", "preis": "15 €" },
+    { "name": "Tierhaare entfernen", "preis": "19 €" }
+  ],
+  "preisHinweis": "Preise für PKW, inklusive Mehrwertsteuer. Transporter auf Anfrage.",
+  "vorteile": [
+    { "icon": "preis", "titel": "Kein Rätselraten", "text": "Jedes Paket hat einen festen Preis. Zusätze wählen Sie selbst." },
+    { "icon": "uhr", "titel": "Ohne Termin", "text": "Für die Außenwäsche fahren Sie einfach vor." },
+    { "icon": "haken", "titel": "Gemeinsamer Blick", "text": "Am Ende schauen wir das Auto mit Ihnen an. Was fehlt, holen wir gleich nach." }
+  ],
+  "hinweiseTitel": "Vor der Wäsche",
+  "hinweise": ["Antenne abschrauben oder einschieben", "Dachbox und Fahrradträger abnehmen", "Lose Teile am Auto bitte an der Kasse melden"],
+  "fragen": [
+    { "frage": "Brauche ich einen Termin?", "antwort": "Für die Außenwäsche nicht. Für die Innenpflege rufen Sie bitte vorher an, damit wir genug Zeit für Ihr Auto haben.", "stichworte": ["termin", "anmeld", "vorher"] },
+    { "frage": "Ist der Merkzettel eine Reservierung?", "antwort": "Nein. Er rechnet nur Ihren Preis aus und bleibt auf Ihrem Gerät. Zeigen Sie ihn einfach vor Ort.", "stichworte": ["merkzettel", "reservier", "buch"] },
+    { "frage": "Wie kann ich bezahlen?", "antwort": "Vor Ort in bar oder mit Karte.", "stichworte": ["zahl", "bezahl", "bar", "karte"] },
+    { "frage": "Waschen Sie auch Transporter?", "antwort": "Ja, bis 2,20 Meter Höhe. Den Preis nennen wir Ihnen am Telefon.", "stichworte": ["transporter", "höhe", "gross", "groß", "bus"] }
+  ],
+  "anbieter": { "name": "Waschwerk Musterstadt, Max Mustermann", "strasse": "Beispielring 12", "plz": "00000", "ort": "Musterstadt", "telefon": "069 90009456", "email": "hallo@waschwerk.example", "schlichtung": "Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil." }
+}
