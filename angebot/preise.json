@@ -1,6 +1,6 @@
 {
-  "hinweis": "Einzige Stelle für Preise. Erst wenn freigegeben auf true steht, zeigen die Formulare Preise. Danach: node sprachen.js",
-  "freigegeben": false,
+  "hinweis": "Freigegeben am 28.12.2026.",
+  "freigegeben": true,
   "stand": "2026-12-28",
   "waehrung": "EUR",
   "gueltigTage": 30,
@@ -27,8 +27,8 @@
     { "id": "entwicklung", "preis": 149, "minuten": 120 }
   ],
   "aktionen": [
-    { "id": "dreikoenig", "einfuehrung": true, "tage": { "2026-12-28": 15, "2026-12-29": 14, "2026-12-30": 13, "2026-12-31": 12, "2027-01-01": 11, "2027-01-02": 10, "2027-01-03": 9, "2027-01-04": 8, "2027-01-05": 7, "2027-01-06": 6 } },
-    { "id": "blackfriday", "tage": { "2027-11-22": 15, "2027-11-23": 15, "2027-11-24": 15, "2027-11-25": 15, "2027-11-26": 15, "2027-11-27": 15, "2027-11-28": 15, "2027-11-29": 15 } }
+    { "id": "dreikoenig", "einfuehrung": true, "von": "2026-12-28", "bis": "2027-01-06", "staffel": [10, 15, 20] },
+    { "id": "blackfriday", "von": "2027-11-22", "bis": "2027-11-29", "staffel": [15] }
   ],
   "empfehlung": { "hoechstens": 10, "beratungMinuten": 30 }
 }

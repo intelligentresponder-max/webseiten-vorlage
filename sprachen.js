@@ -28,20 +28,16 @@ function fehlt({ codes, sprachen, preise }) {
     if (!(`${art}.${x.id}` in soll)) f.push(`preise.json: ${art} „${x.id}“ hat keinen Text`);
     if (!(x.preis >= 0)) f.push(`preise.json: ${art} „${x.id}“ hat keinen gültigen Preis`);
   }
-  const belegt = new Set();
   for (const a of preise.aktionen) {
     if (!(`aktion.${a.id}` in soll)) f.push(`preise.json: Aktion „${a.id}“ hat keinen Text`);
-    const tage = Object.keys(a.tage).sort();
-    tage.forEach((t, i) => {
-      if (!/^\d{4}-\d\d-\d\d$/.test(t) || !(a.tage[t] > 0 && a.tage[t] < 100)) f.push(`preise.json: Aktion „${a.id}“, Tag „${t}“ ist ungültig`);
-      if (i && Date.parse(t) - Date.parse(tage[i - 1]) !== 864e5) f.push(`preise.json: Aktion „${a.id}“ hat eine Lücke vor ${t}`);
-      if (belegt.has(t)) f.push(`preise.json: Am ${t} laufen zwei Aktionen`); belegt.add(t);
-    });
+    if (![a.von, a.bis].every((t) => /^\d{4}-\d\d-\d\d$/.test(t)) || a.von > a.bis) f.push(`preise.json: Aktion „${a.id}“ hat keinen gültigen Zeitraum`);
+    if (!Array.isArray(a.staffel) || !a.staffel.length || !a.staffel.every((p, i) => p > 0 && p < 100 && (!i || p >= a.staffel[i - 1]))) f.push(`preise.json: Aktion „${a.id}“ hat keine gültige Staffel`);
+    if (preise.aktionen.some((b) => b !== a && b.von <= a.bis && a.von <= b.bis)) f.push(`preise.json: Aktion „${a.id}“ überschneidet sich mit einer anderen`);
   }
   return f;
 }
 
-const kasten = (c, s, regeln) => `<div class="aktion" data-rabatt="${c}" hidden><p class="aktion-name" data-teil="name"></p><p data-teil="text"></p><p data-teil="danach"></p><p class="aktion-uhr" data-teil="noch"></p>${regeln ? `<details><summary>${h(s["aktion.regeln"])}</summary><ul data-teil="regeln"></ul></details>` : ""}</div>`;
+const kasten = (c, s, regeln) => `<div class="aktion" data-rabatt="${c}" hidden><p class="aktion-name" data-teil="name"></p><p data-teil="text"></p><ul class="staffel" data-teil="staffel"></ul><p data-teil="danach"></p><p class="aktion-uhr" data-teil="noch"></p>${regeln ? `<details><summary>${h(s["aktion.regeln"])}</summary><ul data-teil="regeln"></ul></details>` : ""}</div>`;
 
 function formular(c, { codes, sprachen, preise }) {
   const s = sprachen[c], t = (k) => h(s[k]), url = ADRESSE + datei(c);
@@ -83,19 +79,20 @@ ${preise.freigegeben ? "" : '<meta name="robots" content="noindex">\n'}<meta pro
 ${feld("standorte", "standorte", "number", ' min="1" max="10" value="1" inputmode="numeric"')}</div></section>
 ${kasten(c, s, true)}
 <section>${kopf("preis", "s2")}<p>${t("s2.text")}</p><fieldset><legend class="nurleser">${t("s2")}</legend>${preise.pakete.map((p) => wahl("radio", "paket", p.id, t("paket." + p.id), `${t("paket." + p.id + ".text")} ${t("runden." + p.runden)}.`, "paket:" + p.id, p.id === "basis")).join("\n")}</fieldset>
+<div class="feld"><label for="f-websites">${t("websites")}</label><input id="f-websites" name="websites" type="number" min="1" max="10" value="1" inputmode="numeric" aria-describedby="h-websites"><p class="leise" id="h-websites">${t("websites.text")}</p></div>
 <div class="erkenntnis"><h3>${icon("schild")}${t("standard")}</h3><div class="drei"><div><h4>${t("standard.seo")}</h4>${liste("standard.seo.liste")}</div><div><h4>${t("standard.bf")}</h4>${liste("standard.bf.liste")}</div><div><h4>${t("standard.mehr")}</h4>${liste("standard.mehr.liste")}</div></div><p class="leise">${t("standard.grenze")}</p></div></section>
 <section>${kopf("haken", "s3")}<p>${t("s3.text")}</p><fieldset><legend class="nurleser">${t("s3")}</legend>${preise.extras.filter((x) => x.id !== "standort").map((x) => `<div class="extra" data-extra="${x.id}">${wahl("checkbox", "extra", x.id, t("extra." + x.id), t(`extra.${x.id}.text`), "extra:" + x.id)}${x.max > 1 ? `<div class="menge" hidden><label for="m-${x.id}">${t("anzahl")}<span class="nurleser">: ${t("extra." + x.id)}</span></label><input id="m-${x.id}" type="number" min="1" max="${x.max}" value="1" inputmode="numeric"></div>` : ""}<p class="enthalten" hidden>${t("enthalten")}</p></div>`).join("\n")}</fieldset>
 <div class="feld"><label for="f-wunsch">${t("wunsch")}</label><p class="leise" id="h-wunsch">${t("wunsch.text")}</p><textarea id="f-wunsch" name="wunsch" rows="3" maxlength="800" aria-describedby="h-wunsch"></textarea></div></section>
 <section>${kopf("uhr", "s4")}<p>${t("s4.text")}</p><fieldset><legend class="nurleser">${t("s4")}</legend>${wahl("radio", "abo", "", t("abo.keins"), t("abo.keins.text"), "", true)}${preise.abos.map((a) => wahl("radio", "abo", a.id, t("abo." + a.id), setze(`abo.${a.id}.text`, { m: a.minuten }), "abo:" + a.id)).join("\n")}</fieldset></section>
 <section>${kopf("ort", "s5")}<div class="paar"><div class="feld"><label for="f-heute">${t("heute")}</label><input id="f-heute" name="heute" type="text" inputmode="decimal" aria-describedby="h-heute"><p class="leise" id="h-heute">${t("heute.text")}</p></div>${feld("termin", "termin", "date")}</div></section>
 <section>${kopf("mail", "s6")}<fieldset class="einspaltig"><legend class="nurleser">${t("s6")}</legend>${wahl("checkbox", "empfehlen", "ja", t("empfehlen"), setze("empfehlen.text", { n: preise.empfehlung.hoechstens, m: preise.empfehlung.beratungMinuten }))}${wahl("checkbox", "infos", "ja", t("infos"), t("infos.text"))}</fieldset></section>
-<section class="summe" aria-labelledby="summe-titel"><h2 id="summe-titel">${t("summe")}</h2><ul id="summe-liste"></ul><p id="summe-preis" role="status"></p><p class="leise">${t("steuer")}</p><button class="knopf knopf--voll" type="submit">${t("knopf")}</button><p class="feldfehler" id="gesamtfehler" role="alert" hidden>${t("fehler")}</p></section>
+<section class="summe" aria-labelledby="summe-titel"><h2 id="summe-titel">${t("summe")}</h2><ul id="summe-liste"></ul><p id="summe-preis" role="status"></p><p class="leise">${t("steuer")} ${t("agb.text")} <a href="agb.html" hreflang="de">${t("agb")}</a>.</p><button class="knopf knopf--voll" type="submit">${t("knopf")}</button><p class="feldfehler" id="gesamtfehler" role="alert" hidden>${t("fehler")}</p></section>
 </form>
 <div class="erkenntnis" id="fertig" hidden tabindex="-1"><h2>${icon("mail")}${t("fertig")}</h2><p>${t("fertig.text")}</p><pre id="vorschau" tabindex="0"></pre><div class="reihe"><a class="knopf knopf--voll" id="oeffnen" href="mailto:${MAIL}">${t("oeffnen")}</a><button class="knopf knopf--rand" type="button" id="kopieren">${t("kopieren")}</button></div><p role="status" id="kopiert"></p><p>${t("kein.programm")} ${MAIL}.</p></div>
 <h2 class="abstand">${icon("schild")}${t("daten")}</h2><p>${t("daten.text")} <a href="datenschutz.html" hreflang="de">${t("datenschutz")}</a>.</p>
 </div></section>
 </main>
-<footer class="fuss"><div class="breite"><p>© 2026 André Schwarz, ASGlobal</p><nav aria-label="${t("rechtliches")}"><a href="index.html">${t("menue.start")}</a><a href="impressum.html" hreflang="de">${t("impressum")}</a><a href="datenschutz.html" hreflang="de">${t("datenschutz")}</a></nav></div></footer>
+<footer class="fuss"><div class="breite"><p>© 2026 André Schwarz, ASGlobal</p><nav aria-label="${t("rechtliches")}"><a href="index.html">${t("menue.start")}</a><a href="agb.html" hreflang="de">${t("agb")}</a><a href="impressum.html" hreflang="de">${t("impressum")}</a><a href="datenschutz.html" hreflang="de">${t("datenschutz")}</a></nav></div></footer>
 <script src="angebot/daten.js"></script>
 <script src="angebot/rechnen.js"></script>
 <script src="angebot/rabatt.js"></script>
@@ -113,6 +110,12 @@ function dateien(alles) {
   const start = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
   const karten = codes.map((c) => { const s = sprachen[c]; return `<div lang="${c}" dir="${s.richtung}"><h3>${icon("mail")}${h(s["landing.titel"])}</h3><p>${h(s["landing.text"])}</p><div class="reihe"><a class="knopf knopf--voll" href="${datei(c)}" hreflang="${c}">${h(s["landing.knopf"])}</a></div></div>`; }).join("\n");
   aus.set("index.html", start.replace(/(<!-- sprachen:anfang -->)[\s\S]*?(<!-- sprachen:ende -->)/, (_, a, b) => `${a}\n${karten}\n${b}`).replace(/(<!-- rabatt:anfang -->)[\s\S]*?(<!-- rabatt:ende -->)/, (_, a, b) => a + kasten("de", sprachen.de, false) + b));
+  // Rabatt-Bedingungen stehen nur in den Sprachdateien. Die AGB übernehmen sie, damit beide immer gleich sind.
+  const de = sprachen.de, dk = preise.aktionen.find((a) => a.id === "dreikoenig"), datum = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("de-DE", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+  const setze = (x, o) => h(x.replace(/\{(\w+)\}/g, (_, n) => o[n]));
+  const stufen = dk.staffel.map((p, i) => `<li>${setze(de[i === dk.staffel.length - 1 ? "aktion.stufe.ab" : "aktion.stufe"], { n: i + 1, p })}</li>`).join("");
+  const regeln = `<p>Zeitraum: ${datum(dk.von)} bis ${datum(dk.bis)}, 23:59:59 Uhr Berliner Zeit. Danach gelten die regulären Preise.</p><ul>${stufen}</ul><h3>${icon("haken")}Bedingungen</h3><ul>${de["aktion.regeln.liste"].map((x) => `<li>${setze(x, { b: datum(dk.bis) })}</li>`).join("")}</ul>`;
+  aus.set("agb.html", fs.readFileSync(path.join(__dirname, "agb.html"), "utf8").replace(/(<!-- rabatt-agb:anfang -->)[\s\S]*?(<!-- rabatt-agb:ende -->)/, (_, a, b) => a + regeln + b));
   return aus;
 }
 function pruefe() {

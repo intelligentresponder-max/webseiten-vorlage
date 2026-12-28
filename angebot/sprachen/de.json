@@ -184,8 +184,8 @@
  "a.ort": "Ort, Datum",
  "a.unterschrift": "Unterschrift",
  "a.entwurf": "Entwurf. Die Preise sind noch nicht freigegeben.",
- "aktion.text": "Heute {p} % auf alle einmaligen Leistungen.",
- "aktion.zeile": "{p} % auf einmalige Leistungen",
+ "aktion.text": "Je mehr Websites Sie zusammen bestellen, desto mehr sparen Sie auf Paket und Zusätze.",
+ "aktion.zeile": "Auf Paket und Zusätze. {p}",
  "aktion.dreikoenig": "Heilige-Drei-Könige-Rabatt",
  "aktion.blackfriday": "Black Friday Deals",
  "aktion.einfuehrung": "Einführungsrabatt zum Start. Ab {r} gelten die regulären Preise.",
@@ -193,12 +193,22 @@
  "aktion.noch": "Endet in {t} Tagen und {z} Stunden, Berliner Zeit",
  "aktion.regeln": "Bedingungen für den Rabatt",
  "aktion.regeln.liste": [
-  "Es gilt der Rabatt des Tages, an dem Sie Ihre Anfrage per E-Mail senden.",
+  "Der Rabatt gilt für Paket und Zusätze. Gezählt werden die Websites, die Sie zusammen in einer Bestellung beauftragen.",
   "Sie bestellen verbindlich, sobald Sie mein Angebot unterschrieben zurückschicken: spätestens am {b} um 23:59:59 Uhr Berliner Zeit.",
   "Sie bezahlen den ganzen einmaligen Betrag am selben Kalendertag. Es zählt der Tag, an dem Sie die Überweisung beauftragen. Bitte schicken Sie den Beleg mit.",
-  "Fehlt die Bestellung oder die Zahlung, entfällt der Rabatt und es gilt der reguläre Preis.",
-  "Die monatliche Betreuung ist nicht rabattiert. Rabatte lassen sich nicht kombinieren."
+  "Bezahlen Sie nicht am selben Kalendertag, entfällt der Rabatt. Ihre Bestellung bleibt gültig und es gilt der reguläre Preis.",
+  "Monatliche Betreuung und Wunschfunktionen sind nicht rabattiert. Rabatte lassen sich nicht kombinieren."
  ],
  "a.regulaer": "Regulärer Preis ohne Rabatt",
- "a.zahlung.rabatt": "Mit Rabatt zahlen Sie den ganzen einmaligen Betrag am Tag Ihrer Bestellung. Ohne Rabatt gilt der reguläre Preis: {p} Prozent zu Beginn, der Rest nach Ihrer Freigabe. Die Betreuung zahlen Sie monatlich, sie ist monatlich kündbar."
+ "a.zahlung.rabatt": "Mit Rabatt zahlen Sie den ganzen einmaligen Betrag am Tag Ihrer Bestellung. Ohne Rabatt gilt der reguläre Preis: {p} Prozent zu Beginn, der Rest nach Ihrer Freigabe. Die Betreuung zahlen Sie monatlich, sie ist monatlich kündbar.",
+ "aktion.stufe": "{n}. Website: {p} %",
+ "aktion.stufe.ab": "Ab der {n}. Website: {p} % auf jede weitere",
+ "aktion.stufe.alle": "{p} % auf jede Website",
+ "websites": "Wie viele Websites möchten Sie?",
+ "websites.text": "Jede bekommt dieselbe Auswahl. Soll eine anders sein, schreiben Sie es bitte ins Feld „Wunschfunktion“.",
+ "je.website": "Je Website",
+ "mal.websites": "{n} Websites zusammen, regulär",
+ "agb": "AGB",
+ "agb.text": "Für Bestellungen gelten meine",
+ "a.agb": "Es gelten die AGB von ASGlobal, Stand 28.12.2026. Sie liegen diesem Angebot bei und stehen auf"
 }

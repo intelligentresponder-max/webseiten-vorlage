@@ -14,8 +14,10 @@
       var id = d.dataset.extra, menge = $("m-" + id);
       if (d.querySelector("input").checked) x[id] = (e[id] || 0) + (menge ? Math.max(parseInt(menge.value, 10) || 1, 1) : 1);
     });
-    return { paket: paket().id, extras: x, abo: f.elements.abo.value };
+    return { paket: paket().id, extras: x, abo: f.elements.abo.value, websites: Math.min(Math.max(parseInt(f.elements.websites.value, 10) || 1, 1), 10) };
   }
+  function mal(r) { return r.websites > 1 ? r.websites + " × " : ""; }
+  function rabattText(r) { return T["aktion." + r.aktion.id] + " (" + R.stufen(r, T) + ")"; }
   function name(z) { return (z.menge > 1 ? z.menge + " × " : "") + T[z.art + "." + z.id]; }
   function zeige() {
     var e = paket().enthalten;
@@ -26,17 +28,19 @@
       var hinweis = d.querySelector(".enthalten"); hinweis.hidden = !drin; hinweis.textContent = T.enthalten + (drin > 1 ? ": " + drin : "");
       if (menge) menge.hidden = !box.checked;
     });
-    var r = R.rechne(P, auswahl(), rabattTag()), ul = $("summe-liste"); ul.textContent = "";
+    var r = R.rechne(P, auswahl(), rabattTag()), ul = $("summe-liste"), zeile = function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }; ul.textContent = "";
+    if (r.websites > 1) zeile(T["je.website"] + ":");
     r.zeilen.forEach(function (z) { var li = document.createElement("li"); li.textContent = name(z) + (P.freigegeben ? ": " + geld(z.summe) : ""); ul.appendChild(li); });
-    if (r.nachlass) { var n = document.createElement("li"); n.textContent = T["aktion." + r.aktion.id] + ", " + setze("aktion.zeile", { p: r.aktion.prozent }) + ": −" + geld(r.nachlass); ul.appendChild(n); }
-    if (r.abo) { var li = document.createElement("li"); li.textContent = T["abo." + r.abo.id] + (P.freigegeben ? ": " + geld(r.abo.preis) + " " + T.monat : ""); ul.appendChild(li); }
+    if (r.websites > 1) zeile(setze("mal.websites", { n: r.websites }) + (P.freigegeben ? ": " + geld(r.regulaer) : ""));
+    if (r.nachlass) zeile(rabattText(r) + ": −" + geld(r.nachlass));
+    if (r.abo) zeile(mal(r) + T["abo." + r.abo.id] + (P.freigegeben ? ": " + geld(r.monatlich) + " " + T.monat : ""));
     $("summe-preis").textContent = P.freigegeben ? T.einmalig + ": " + geld(r.einmalig) + (r.monatlich ? " · " + T.monatlich + ": " + geld(r.monatlich) : "") : T["preis.folgt"];
   }
   if (P.freigegeben) f.querySelectorAll("[data-preis]").forEach(function (s) {
     var t = s.dataset.preis.split(":"), liste = { paket: P.pakete, extra: P.extras, abo: P.abos }[t[0]];
     s.textContent = geld(liste.find(function (x) { return x.id === t[1]; }).preis) + (t[0] === "abo" ? " " + T.monat : "");
   });
-  // Wechselt der Tag oder endet die Aktion, rechnet das Formular sofort neu und verwirft eine alte Vorschau.
+  // Beginnt oder endet eine Aktion, rechnet das Formular sofort neu und verwirft eine alte Vorschau.
   document.addEventListener("rabattwechsel", function () { fertig.hidden = true; zeige(); });
   function pruefe() {
     var erstes = null;
@@ -52,14 +56,15 @@
     z.push(ohneStern("betrieb") + ": " + v("betrieb"), ohneStern("person") + ": " + v("person"), ohneStern("email") + ": " + v("email"));
     if (v("telefon")) z.push(ohneStern("telefon") + ": " + v("telefon"));
     z.push(T["branche." + v("branche")], ohneStern("standorte").replace("?", "") + ": " + standorte(), "");
-    r.zeilen.forEach(function (x) { z.push("- " + name(x)); }); if (r.nachlass) z.push("- " + T["aktion." + r.aktion.id] + ", " + setze("aktion.zeile", { p: r.aktion.prozent }));
-    if (r.abo) z.push("- " + T["abo." + r.abo.id]);
+    if (r.websites > 1) z.push(T["je.website"] + ":");
+    r.zeilen.forEach(function (x) { z.push("- " + name(x)); }); if (r.websites > 1) z.push("- " + setze("mal.websites", { n: r.websites }) + (P.freigegeben ? ": " + geld(r.regulaer) : "")); if (r.nachlass) z.push("- " + rabattText(r) + ": −" + geld(r.nachlass));
+    if (r.abo) z.push("- " + mal(r) + T["abo." + r.abo.id]);
     if (P.freigegeben) z.push($("summe-preis").textContent);
     if (v("wunsch")) z.push("", T.wunsch + ": " + v("wunsch"));
     if (v("heute")) z.push(T["mail.heute"] + ": " + v("heute"));
     if (v("termin")) z.push(T["mail.termin"] + ": " + v("termin"));
     z.push("", T["mail.empfehlen"] + ": " + T[f.elements.empfehlen.checked ? "ja" : "nein"], T["mail.infos"] + ": " + T[f.elements.infos.checked ? "ja" : "nein"]);
-    z.push("", T["mail.code"] + ":", R.schreibe(a, f.dataset.sprache, r.nachlass ? r.aktion.tag : ""));
+    z.push("", T["mail.code"] + ":", R.schreibe(a, f.dataset.sprache));
     return z.join("\n");
   }
   f.addEventListener("submit", function (ev) {

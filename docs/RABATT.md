@@ -3,16 +3,23 @@
 Gelten für jedes Projekt, das etwas mit festem Preis verkauft. Beschluss vom 28.12.2026.
 
 ## 👑 Heilige-Drei-Könige-Rabatt
-- Beginn: mit der Freigabe durch André. Ende: 6. Januar 2027, 23:59:59 Uhr Berliner Zeit.
-- Jeder Tag hat seinen eigenen Wert, von 15 % am 28.12. bis 6 % am 6.1. Wer früher anfragt, spart mehr.
-- Danach gelten sofort die regulären Preise. Die Seite stellt sich selbst um.
+- Zeitraum: 28. Dezember 2026 bis 6. Januar 2027, 23:59:59 Uhr Berliner Zeit. Die Seite stellt sich danach selbst um.
+- Staffel je Website in einer Bestellung: 1. Website 10 %, 2. Website 15 %, ab der 3. Website 20 % auf jede weitere.
+- Bei drei gleichen Websites sind das zusammen 15 % auf die ganze Bestellung.
 
 ## 📋 Verbindliche Bedingungen
-1. Es gilt der Rabatt des Tages, an dem die Anfrage kommt.
+Der Wortlaut steht in `agb.html`. Er kommt aus `aktion.regeln.liste` in `angebot/sprachen/de.json`, nie dort von Hand ändern.
+1. Rabatt nur auf Paket und Zusätze. Monatliche Betreuung und Wunschfunktionen sind ausgenommen.
 2. Verbindliche Bestellung (unterschriebenes Angebot) bis zum letzten Tag, 23:59:59 Uhr Berliner Zeit.
-3. Zahlung des ganzen einmaligen Betrags am selben Kalendertag wie die Bestellung. Es zählt der Auftrag zur Überweisung, mit Beleg.
-4. Fehlt etwas davon, entfällt der Rabatt und es gilt der reguläre Preis.
-5. Monatliche Betreuung ist ausgenommen. Rabatte sind nicht kombinierbar.
+3. Zahlung des ganzen einmaligen Betrags am selben Kalendertag. Es zählt der Auftrag zur Überweisung, mit Beleg.
+4. Ohne Zahlung am selben Tag bleibt die Bestellung gültig, aber zum regulären Preis.
+5. Rabatte sind nicht kombinierbar.
+
+## 🧠 Warum diese Zahlen
+- Steigende Rabatte wirken größer als gleiche oder fallende (Gong, Huang und Goh, 2019).
+- Kleine, gleiche Abstände zwischen den Stufen regen zu größeren Bestellungen an (Cheng und Ross, 2022).
+- Über 100 € wirkt die Ersparnis in Euro stärker als in Prozent (Berger, „Rule of 100“). Darum zeigt das Formular beides.
+- Preise mit 9 am Ende wirken günstiger, aber auch weniger hochwertig (Leuphana). Darum bleiben die runden Preise.
 
 ## ⚖️ Damit der Rabatt ehrlich bleibt
 - Neue Preise wurden noch nie verlangt. Darum heißt es „Einführungsrabatt“ mit Datum, nie „vorher“ oder „statt“ und nie mit durchgestrichenem Preis.
