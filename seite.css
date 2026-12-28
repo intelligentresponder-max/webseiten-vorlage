@@ -19,16 +19,16 @@ a{color:#17599f}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--himmel);outline-offset:2px}
 .i{width:1.6rem;height:1.6rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-h2 .i,h3 .i{color:var(--blau);vertical-align:-.18em;margin-right:.5rem}
+h2 .i,h3 .i{color:var(--blau);vertical-align:-.18em;margin-inline-end:.5rem}
 h3 .i{width:1.4rem;height:1.4rem}
-.sprung{position:absolute;left:-999px;background:#fff;padding:.75rem 1rem;z-index:99}.sprung:focus{left:0}
+.sprung{position:absolute;inset-inline-start:-999px;background:#fff;padding:.75rem 1rem;z-index:99}.sprung:focus{inset-inline-start:0}
 .breite{max-width:72rem;margin-inline:auto;padding-inline:1.25rem}
 .abschnitt{padding-block:clamp(2.75rem,6vw,5rem)}
 .hell{background:var(--blau-hell)}
 .oben{background:var(--navy);color:#fff}
 .oben .breite{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;align-items:center;padding-block:.9rem}
 .oben a{color:#fff;text-decoration:none;padding:.5rem 0}.oben a:hover{text-decoration:underline}
-.oben strong{margin-right:auto;font-size:1.15rem}
+.oben strong{margin-inline-end:auto;font-size:1.15rem}
 .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.95rem;padding:.5rem 1.35rem;border-radius:.4rem;border:2px solid transparent;font-weight:700;text-decoration:none}
 .knopf--voll{background:var(--blau);color:#fff}.knopf--voll:hover{background:#195ca3}
 .knopf--weiss{background:#fff;color:var(--navy)}
@@ -109,7 +109,7 @@ details{border-bottom:1px solid var(--linie)}summary{cursor:pointer;font-weight:
 .zahlen div{border:1px solid var(--linie);border-top:5px solid var(--blau);padding:1rem;line-height:1.35}
 .zahlen b{display:block;font:700 2.2rem/1.1 Oswald,sans-serif;color:var(--navy)}
 .inhalt{columns:2;column-gap:2.5rem;padding-left:1.3rem;margin-top:2rem}.inhalt li{margin-bottom:.35rem;break-inside:avoid}
-.erkenntnis{border-left:6px solid var(--blau);background:var(--blau-hell);padding:1.3rem 1.5rem;margin-top:2rem}
+.erkenntnis{border-inline-start:6px solid var(--blau);background:var(--blau-hell);padding:1.3rem 1.5rem;margin-top:2rem}
 .erkenntnis h2{font-size:1.35rem}
 .phasen{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
 .phasen article{border:1px solid var(--linie);padding:1.2rem 1.3rem}
@@ -141,3 +141,22 @@ dl.woerter{margin:1rem 0 0}.woerter dt{font-weight:700;color:var(--navy);margin-
   .zahlen{grid-template-columns:repeat(4,1fr)}.phasen{grid-template-columns:1fr 1fr}
   .buch a{color:inherit;text-decoration:none}pre{white-space:pre-wrap}
 }
+
+/* 💶 Angebotsformular und Angebotsvorlage */
+.sprachen{display:flex;flex-wrap:wrap;gap:.3rem 1rem}.sprachen [aria-current]{text-decoration:underline;font-weight:700}
+.buchkopf .klein{font-size:1rem}.leise{color:var(--leise)}
+.nurleser{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.anfrage--angebot{gap:3rem}.anfrage--angebot fieldset{margin-top:1.2rem}.anfrage .einspaltig{grid-template-columns:minmax(0,1fr)}
+.paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem;margin-top:1.2rem}
+.feld label{font-weight:700}.feld .leise{margin:.3rem 0 0}.anfrage section>.feld{margin-top:1.4rem}
+.anfrage input:not([type=radio],[type=checkbox]),.anfrage select,.werkzeug input:not([type=radio],[type=checkbox]),.werkzeug select,.werkzeug textarea{display:block;width:100%;min-height:2.95rem;margin-top:.35rem;padding:.5rem .7rem;border:1px solid #6d8cad;border-radius:.4rem;background:#fff;color:var(--text);font:inherit}
+.anfrage [aria-invalid]{border:2px solid #b3261e}.feldfehler{color:#b3261e;font-weight:600;margin:.35rem 0 0}
+.wahlfeld--hoch{align-items:flex-start;height:100%}.wahlfeld--hoch input{margin-top:.2rem}.preis{color:#17599f;font-weight:700;white-space:nowrap}
+.extra{display:grid;grid-template-rows:1fr auto;gap:.4rem}.ist-drin .wahlfeld{background:#f3f6f9;cursor:default}.menge{display:flex;align-items:center;gap:.8rem}.anfrage .menge input{width:6rem;margin:0}
+.enthalten{color:#1c6b3a;font-weight:700;margin:0}
+.drei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.2rem 2rem;margin-top:1rem}.drei h4{margin:0;font-size:1.05rem}.drei ul{margin:.5rem 0 0;padding-inline-start:1.2rem}.erkenntnis .leise{color:#44525f}
+.summe{border:2px solid var(--blau);border-radius:.6rem;padding:1.4rem 1.5rem}.summe ul{margin:.8rem 0 0;padding-inline-start:1.2rem}#summe-preis{font-size:1.35rem;font-weight:700;color:var(--navy)}.summe .knopf{margin-top:1.2rem}
+.abschluss a:not(.knopf){color:#fff}
+.ist-drin .preis{display:none}
+.aktion{background:var(--navy);color:#fff;border-radius:.6rem;padding:1.2rem 1.5rem}.aktion p{margin:0}.aktion-name{font:700 1.8rem/1.2 Oswald,sans-serif;text-transform:uppercase}.aktion p+p{margin-top:.4rem;font-size:1.1rem}.aktion-uhr{font-weight:700;font-variant-numeric:tabular-nums}.aktion details{border:0;margin-top:.4rem}.aktion summary{padding:.7rem 0 .4rem}.aktion ul{margin:.3rem 0 0;padding-inline-start:1.2rem}.aktion li{margin-bottom:.4rem}.aktion .staffel{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.4rem}.aktion .staffel li{font-weight:700;font-size:1.15rem;margin:0;padding:.5rem .8rem;border-inline-start:4px solid currentColor}#angebot .aktion{margin-top:1.5rem}
+.fuss nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}

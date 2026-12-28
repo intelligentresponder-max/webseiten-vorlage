@@ -25,7 +25,7 @@ if (!seiten.length) { console.error(`In ${ordner} liegen keine fertigen Seiten. 
 const titel = new Map();
 
 for (const [p, t] of inhalt) {
-  const eigenesSkript = /(^|\/)(pruefen|bauen|neues-projekt)\.js$/.test(kurz(p));
+  const eigenesSkript = /(^|\/)(pruefen|bauen|neues-projekt|sprachen)\.js$/.test(kurz(p));
   if (eigenesSkript || p.endsWith(".md")) continue;
   if (/\[hier eintragen|\[suspicious link removed\]/i.test(t) || (p.endsWith(".html") && /lorem ipsum/i.test(t))) melde(p, "Platzhalter steht noch im Text");
   if (/(ghp_|github_pat_|sk-[A-Za-z0-9]{8}|sk_live_|AIza)[A-Za-z0-9_-]{16,}|BEGIN [A-Z ]*PRIVATE KEY/.test(t)) melde(p, "enthält vermutlich einen geheimen Zugangsschlüssel. Sofort entfernen und beim Dienst sperren");
@@ -88,11 +88,14 @@ for (const p of seiten) {
   if (!entwurf && url && !inSitemap.has(url)) hinweise.push(`${kurz(p)}: ist für Suchmaschinen offen, fehlt aber in der Sitemap`);
 }
 for (const [u, p] of inSitemap) if (!adressen.has(u)) melde(p, `Sitemap nennt eine Seite, die es nicht gibt: ${u}`);
-for (const [p, t] of inhalt) if (p.endsWith(".js") && !/^(pruefen|bauen|neues-projekt)\.js$/.test(kurz(p)) && /document\.cookie|\b(fetch|sendBeacon)\s*\(\s*["'`]https?:|XMLHttpRequest/.test(t)) hinweise.push(`${kurz(p)}: setzt Cookies oder sendet Daten. Datenschutzseite und Einwilligung prüfen`);
+for (const [p, t] of inhalt) if (p.endsWith(".js") && !/^(pruefen|bauen|neues-projekt|sprachen)\.js$/.test(kurz(p)) && /document\.cookie|\b(fetch|sendBeacon)\s*\(\s*["'`]https?:|XMLHttpRequest/.test(t)) hinweise.push(`${kurz(p)}: setzt Cookies oder sendet Daten. Datenschutzseite und Einwilligung prüfen`);
 for (const [p, t] of inhalt) if (p.endsWith(".css") && /@import|url\(["']?https?:/.test(t)) melde(p, "Stylesheet lädt fremde Inhalte");
 for (const p of dateien) if (/\.(jpe?g|png|webp|gif)$/i.test(p) && fs.statSync(p).size > 500 * 1024) hinweise.push(`${kurz(p)}: Bild ist größer als 500 KB`);
 if (!seiten.some((p) => path.basename(p) === "impressum.html")) melde(path.join(ordner, "impressum.html"), "Impressum fehlt");
 if (!seiten.some((p) => path.basename(p) === "datenschutz.html")) melde(path.join(ordner, "datenschutz.html"), "Datenschutzseite fehlt");
+
+// Mehrsprachige Angebotsformulare: Texte vollständig und Seiten aktuell?
+if (fs.existsSync(path.join(ordner, "sprachen.js"))) for (const f of require(path.join(ordner, "sprachen.js")).pruefe()) fehler.push("Sprachen: " + f);
 
 console.log(`${seiten.length} Seiten geprüft in ${ordner}`);
 if (hinweise.length) console.log(`\nHinweise (${hinweise.length}):\n- ` + hinweise.join("\n- "));

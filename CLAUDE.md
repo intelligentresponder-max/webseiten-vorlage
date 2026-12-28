@@ -21,6 +21,7 @@ Namen, Texte, Preise, Fotos und Logos echter Betriebe werden hier nie verwendet,
 
 ## 🗂️ Projektstruktur
 - `index.html`, `handbuch.html`, `autopflege.html`, `anfrage.html`, `seite.css`: Verkaufsseiten und Handbuch, von Hand gepflegt
+- `angebot/`, `sprachen.js`, `angebot.html`, `agb.html`: mehrsprachige Angebotsformulare und Angebotsvorlage. `angebot-anfragen*.html` und `angebot/daten.js` sind erzeugt, nie von Hand ändern
 - `bauen.js`, `pruefen.js`, `neues-projekt.js`, `teile/`: das Werkzeug
 - `demos/`: Eingabedateien der Demos. `demo-fahrrad/`, `demo-baeckerei/` und `demo-autowaesche/` sind erzeugt, nie von Hand ändern
 - `vorlagen/`: leere `firma.json`, Fragebogen, Projekt-`CLAUDE.md`
@@ -42,5 +43,6 @@ Namen, Texte, Preise, Fotos und Logos echter Betriebe werden hier nie verwendet,
 
 ## ⌨️ Befehle
 - `node bauen.js demos/fahrrad.json`, ebenso `demos/baeckerei.json` und `demos/autowaesche.json`
+- `node sprachen.js` baut Formulare und Angebotsvorlage in allen Sprachen, `node angebot/test.js` prüft den Rechner
 - `node pruefen.js` prüft alles inklusive Demos
 - `node neues-projekt.js <name>` legt ein Kundenprojekt an

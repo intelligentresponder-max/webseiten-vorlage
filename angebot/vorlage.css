@@ -1,0 +1,20 @@
+/* Angebotsvorlage: Werkzeug oben, Angebotsblatt unten. Gedruckt wird nur das Blatt. */
+.werkzeug{background:var(--blau-hell);padding-block:2rem 3rem}.werkzeug h1{color:var(--navy);font-size:2.2rem}.werkzeug form{display:grid;gap:1.4rem;margin-top:1.4rem}
+.werkzeug fieldset{border:0;margin:0;padding:0}.werkzeug legend{font-weight:700;padding:0}.werkzeug .wahlfeld{background:#fff}
+.blatt{max-width:52rem;margin:2.5rem auto;padding:0 1.25rem}
+.blatt .kopf{background:var(--navy);color:#fff;padding:1.6rem 1.8rem}.blatt .kopf p{margin:.3rem 0 0;color:#d5e3f2}.blatt .kopf h2{color:#fff;font-size:2.3rem;text-transform:uppercase}
+.blatt .marke{color:#8fc1f5;font-weight:700}
+.karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem}.karten div{border:1px solid var(--linie);border-top:5px solid var(--blau);padding:.8rem 1rem}.karten dt{color:var(--leise)}.karten dd{margin:0;font-weight:700}
+.parteien{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.4rem}.parteien p{margin:.2rem 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.blatt h3{margin-top:1.8rem;font-size:1.25rem}.blatt h4{margin:0}.blatt ul,.blatt ol{margin:.6rem 0 0;padding-inline-start:1.3rem}
+.blatt table{margin-top:.8rem}.blatt .zahl{text-align:end;white-space:nowrap}.blatt td small{display:block;color:var(--leise);font-size:.95rem}
+.blatt tfoot th,.blatt tfoot td{border-bottom:0;border-top:2px solid var(--navy);font-size:1.15rem;font-weight:700;color:var(--navy)}
+.entwurf{border:3px solid #b3261e;color:#8c1d18;font-weight:700;padding:.7rem 1rem;margin:0 0 1rem;max-width:none}
+.unterschrift{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3.2rem}.unterschrift span{border-top:1px solid var(--text);padding-top:.3rem}
+@media(max-width:40rem){.karten,.parteien{grid-template-columns:1fr}.blatt th,.blatt td{padding:.55rem .4rem}.blatt .einzel{display:none}}
+@media print{
+  .werkzeug,.oben,.fuss,.sprung{display:none!important}.blatt{margin:0;padding:0;max-width:none}
+  .blatt .kopf,.blatt thead th{print-color-adjust:exact;-webkit-print-color-adjust:exact}.karten,.parteien{grid-template-columns:repeat(3,1fr)}.parteien{grid-template-columns:1fr 1fr}
+  .blatt tfoot{display:table-row-group}.blatt .drei{grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:2mm}.blatt{font-size:10.5pt;line-height:1.45}.blatt p{margin-top:2mm}.blatt .kopf{padding:5mm 6mm}.blatt th,.blatt td{padding:1.4mm 2.5mm}.blatt .karten div{padding:2mm 3mm}.blatt td small{font-size:9.5pt}.unterschrift{margin-top:14mm}.werkzeug+.blatt li{margin:0}
+  .blatt h3{break-after:avoid;margin-top:5mm;font-size:13pt}.karten,.unterschrift,.block,.blatt tr{break-inside:avoid}.blatt .einzel{display:table-cell}
+}

@@ -1,0 +1,34 @@
+{
+  "hinweis": "Freigegeben am 28.12.2026.",
+  "freigegeben": true,
+  "stand": "2026-12-28",
+  "waehrung": "EUR",
+  "gueltigTage": 30,
+  "anzahlungProzent": 50,
+  "stundensatz": 80,
+  "pakete": [
+    { "id": "start", "preis": 490, "runden": 1, "enthalten": {} },
+    { "id": "basis", "preis": 790, "runden": 2, "enthalten": { "texte": 1 } },
+    { "id": "plus", "preis": 1290, "runden": 3, "enthalten": { "texte": 1, "standort": 2, "stellen": 1, "merkzettel": 1, "ratgeber": 2, "einweisung": 1 } }
+  ],
+  "extras": [
+    { "id": "standort", "preis": 90, "max": 9 },
+    { "id": "texte", "preis": 250, "max": 1 },
+    { "id": "stellen", "preis": 90, "max": 1 },
+    { "id": "merkzettel", "preis": 150, "max": 1 },
+    { "id": "ratgeber", "preis": 120, "max": 10 },
+    { "id": "umzug", "preis": 190, "max": 1 },
+    { "id": "domain", "preis": 60, "max": 1 },
+    { "id": "einweisung", "preis": 80, "max": 3 }
+  ],
+  "abos": [
+    { "id": "pflege", "preis": 29, "minuten": 20 },
+    { "id": "pflegeplus", "preis": 59, "minuten": 45 },
+    { "id": "entwicklung", "preis": 149, "minuten": 120 }
+  ],
+  "aktionen": [
+    { "id": "dreikoenig", "einfuehrung": true, "von": "2026-12-28", "bis": "2027-01-06", "staffel": [10, 15, 20] },
+    { "id": "blackfriday", "von": "2027-11-22", "bis": "2027-11-29", "staffel": [15] }
+  ],
+  "empfehlung": { "hoechstens": 10, "beratungMinuten": 30 }
+}
