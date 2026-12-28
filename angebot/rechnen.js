@@ -1,8 +1,12 @@
 /* Rechnet Angebote. Läuft im Browser und in Node. Eine Rechnung für Formular und Angebotsvorlage. */
 (function (wurzel) {
   "use strict";
+  // Aktion gilt nur im eingetragenen Zeitraum. tag als JJJJ-MM-TT
+  function aktion(preise, tag) {
+    var a = preise.aktion; return a && a.prozent > 0 && tag && tag >= a.von && tag <= a.bis ? a : null;
+  }
   // auswahl: { paket, extras: {id: menge}, abo }. Enthaltene Mengen kosten nichts.
-  function rechne(preise, auswahl) {
+  function rechne(preise, auswahl, tag) {
     var paket = preise.pakete.find(function (p) { return p.id === auswahl.paket; }) || preise.pakete[0];
     var zeilen = [{ art: "paket", id: paket.id, menge: 1, einzel: paket.preis, summe: paket.preis }], frei = [];
     preise.extras.forEach(function (x) {
@@ -12,7 +16,8 @@
       if (zahlen) zeilen.push({ art: "extra", id: x.id, menge: zahlen, einzel: x.preis, summe: zahlen * x.preis });
     });
     var abo = preise.abos.find(function (a) { return a.id === auswahl.abo; }) || null;
-    return { paket: paket, zeilen: zeilen, frei: frei, abo: abo, einmalig: zeilen.reduce(function (s, z) { return s + z.summe; }, 0), monatlich: abo ? abo.preis : 0 };
+    var akt = aktion(preise, tag), nachlass = akt ? Math.round(paket.preis * akt.prozent / 100) : 0;
+    return { paket: paket, zeilen: zeilen, frei: frei, abo: abo, aktion: akt, nachlass: nachlass, einmalig: zeilen.reduce(function (s, z) { return s + z.summe; }, 0) - nachlass, monatlich: abo ? abo.preis : 0 };
   }
   // Code ohne persönliche Angaben, z. B. W1|de|basis|stellen:1,ratgeber:2|pflege
   function schreibe(a, sprache) {
@@ -32,6 +37,6 @@
   function geld(betrag, preise, locale) {
     return new Intl.NumberFormat(locale, { style: "currency", currency: preise.waehrung, minimumFractionDigits: betrag % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(betrag);
   }
-  var api = { rechne: rechne, schreibe: schreibe, lies: lies, geld: geld };
+  var api = { aktion: aktion, rechne: rechne, schreibe: schreibe, lies: lies, geld: geld };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else wurzel.RECHNEN = api;
 })(this);

@@ -183,5 +183,7 @@
  "a.zusage.text": "Ich nehme das Angebot an.",
  "a.ort": "Ort, Datum",
  "a.unterschrift": "Unterschrift",
- "a.entwurf": "Entwurf. Die Preise sind noch nicht freigegeben."
+ "a.entwurf": "Entwurf. Die Preise sind noch nicht freigegeben.",
+ "aktion.text": "{p} % Nachlass auf Ihr Paket, bis {d}.",
+ "aktion.zeile": "{p} % auf das Paket"
 }

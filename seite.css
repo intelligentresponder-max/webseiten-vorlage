@@ -158,3 +158,4 @@ dl.woerter{margin:1rem 0 0}.woerter dt{font-weight:700;color:var(--navy);margin-
 .summe{border:2px solid var(--blau);border-radius:.6rem;padding:1.4rem 1.5rem}.summe ul{margin:.8rem 0 0;padding-inline-start:1.2rem}#summe-preis{font-size:1.35rem;font-weight:700;color:var(--navy)}.summe .knopf{margin-top:1.2rem}
 .abschluss a:not(.knopf){color:#fff}
 .ist-drin .preis{display:none}
+.aktion{background:var(--navy);color:#fff;border-radius:.6rem;padding:1.2rem 1.5rem}.aktion p{margin:0}#aktion-name{font:700 1.8rem/1.2 Oswald,sans-serif;text-transform:uppercase}#aktion-text{margin-top:.3rem;font-size:1.15rem}

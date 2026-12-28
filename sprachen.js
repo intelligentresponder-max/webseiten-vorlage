@@ -28,6 +28,8 @@ function fehlt({ codes, sprachen, preise }) {
     if (!(`${art}.${x.id}` in soll)) f.push(`preise.json: ${art} „${x.id}“ hat keinen Text`);
     if (!(x.preis >= 0)) f.push(`preise.json: ${art} „${x.id}“ hat keinen gültigen Preis`);
   }
+  const a = preise.aktion;
+  if (a && !(/^\d{4}-\d\d-\d\d$/.test(a.von) && /^\d{4}-\d\d-\d\d$/.test(a.bis) && a.von <= a.bis && a.prozent > 0 && a.prozent < 100)) f.push("preise.json: aktion braucht von, bis (JJJJ-MM-TT) und prozent zwischen 1 und 99");
   return f;
 }
 
@@ -69,6 +71,7 @@ ${preise.freigegeben ? "" : '<meta name="robots" content="noindex">\n'}<meta pro
 <section>${kopf("werkzeug", "s1")}<div class="paar">${pflicht("betrieb", "betrieb", "text", "fehler.feld", "organization")}${pflicht("person", "person", "text", "fehler.feld", "name")}${pflicht("email", "email", "email", "fehler.mail", "email")}${feld("telefon", "telefon", "tel", ' autocomplete="tel"')}
 <div class="feld"><label for="f-branche">${t("branche")}</label><select id="f-branche" name="branche">${["auto", "handwerk", "salon", "praxis", "laden", "gastro", "andere"].map((b) => `<option value="${b}">${t("branche." + b)}</option>`).join("")}</select></div>
 ${feld("standorte", "standorte", "number", ' min="1" max="10" value="1" inputmode="numeric"')}</div></section>
+<div class="aktion" id="aktion" hidden><p id="aktion-name"></p><p id="aktion-text"></p></div>
 <section>${kopf("preis", "s2")}<p>${t("s2.text")}</p><fieldset><legend class="nurleser">${t("s2")}</legend>${preise.pakete.map((p) => wahl("radio", "paket", p.id, t("paket." + p.id), `${t("paket." + p.id + ".text")} ${t("runden." + p.runden)}.`, "paket:" + p.id, p.id === "basis")).join("\n")}</fieldset>
 <div class="erkenntnis"><h3>${icon("schild")}${t("standard")}</h3><div class="drei"><div><h4>${t("standard.seo")}</h4>${liste("standard.seo.liste")}</div><div><h4>${t("standard.bf")}</h4>${liste("standard.bf.liste")}</div><div><h4>${t("standard.mehr")}</h4>${liste("standard.mehr.liste")}</div></div><p class="leise">${t("standard.grenze")}</p></div></section>
 <section>${kopf("haken", "s3")}<p>${t("s3.text")}</p><fieldset><legend class="nurleser">${t("s3")}</legend>${preise.extras.filter((x) => x.id !== "standort").map((x) => `<div class="extra" data-extra="${x.id}">${wahl("checkbox", "extra", x.id, t("extra." + x.id), t(`extra.${x.id}.text`), "extra:" + x.id)}${x.max > 1 ? `<div class="menge" hidden><label for="m-${x.id}">${t("anzahl")}<span class="nurleser">: ${t("extra." + x.id)}</span></label><input id="m-${x.id}" type="number" min="1" max="${x.max}" value="1" inputmode="numeric"></div>` : ""}<p class="enthalten" hidden>${t("enthalten")}</p></div>`).join("\n")}</fieldset>

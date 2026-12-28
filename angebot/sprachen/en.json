@@ -183,5 +183,7 @@
  "a.zusage.text": "I accept this quote.",
  "a.ort": "Place, date",
  "a.unterschrift": "Signature",
- "a.entwurf": "Draft. The prices have not been approved yet."
+ "a.entwurf": "Draft. The prices have not been approved yet.",
+ "aktion.text": "{p}% off your package, until {d}.",
+ "aktion.zeile": "{p}% off the package"
 }

@@ -24,7 +24,7 @@
   }
   function setzeText(T, k, o) { return T[k].replace(/\{(\w+)\}/g, function (_, n) { return o[n]; }); }
   function zeichne() {
-    var c = $("w-sprache").value, T = S[c], a = auswahl(), r = R.rechne(P, a), geld = function (n) { return R.geld(n, P, T.locale); };
+    var c = $("w-sprache").value, T = S[c], a = auswahl(), r = R.rechne(P, a, $("w-datum").value), geld = function (n) { return R.geld(n, P, T.locale); };
     var tag = function (v, plus) { if (!v) return "–"; var t = v.split("-"), d = new Date(+t[0], t[1] - 1, +t[2] + (plus || 0)); return d.toLocaleDateString(T.locale, { day: "2-digit", month: "long", year: "numeric" }); };
     var kunde = $("w-kunde").value.trim(), betrieb = kunde.split("\n")[0] || "", rabatt = zahl($("w-rabatt").value), wp = zahl($("w-wunschpreis").value), wunsch = $("w-wunsch").value.trim();
     var liste = function (k, o, art) { var u = el(art || "ul"); T[k].forEach(function (t) { u.appendChild(el("li", t.replace(/\{(\w+)\}/g, function (_, n) { return (o || {})[n]; }))); }); return u; };
@@ -52,6 +52,7 @@
       return [T[z.art + "." + z.id], text, String(z.menge), geld(z.einzel), geld(z.summe)];
     });
     if (r.frei.length) zeilen.splice(1, 0, [T.enthalten, r.frei.map(function (x) { return (x.menge > 1 ? x.menge + " × " : "") + T["extra." + x.id]; }).join(", "), "", "", geld(0)]);
+    if (r.nachlass) zeilen.push([r.aktion.name, setzeText(T, "aktion.zeile", { p: r.aktion.prozent }), "", "", "−" + geld(r.nachlass)]);
     if (wunsch) zeilen.push([T["a.wunsch"], wunsch, "1", geld(wp), geld(wp)]);
     var summe = r.einmalig + (wunsch ? wp : 0); rabatt = Math.min(rabatt, summe);
     if (rabatt) zeilen.push([T["a.rabatt"], "", "", "", "−" + geld(rabatt)]);

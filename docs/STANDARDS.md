@@ -48,6 +48,7 @@
 - Suchmaschinen-Grundlagen und Barrierefreiheit sind in jedem Paket enthalten, auch im kleinsten. Nie als Zusatz verkaufen.
 - Nur anbieten, was der Baukasten heute kann. Alles andere ist eine Wunschfunktion und wird einzeln geprüft.
 - Kein „bester Preis“ und kein „günstigster Anbieter“, das müsste man beweisen. „Festpreis“ stimmt.
+- Eine Aktion wie „Black Friday Deals“ steht unter `aktion` in `angebot/preise.json`. Sie erscheint nur im Zeitraum und nur mit echtem Nachlass auf den normalen Preis.
 - Heutige Kosten des Kunden dienen nur dem Vergleich. Alle zahlen für dieselbe Leistung denselben Preis.
 - Keinen Platz bei Google versprechen und keine vollständige Barrierefreiheit bescheinigen.
 
